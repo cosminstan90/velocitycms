@@ -61,6 +61,11 @@ describe('toCardProps', () => {
       'https://divet.ro',
     )
     expect(noAlt.image?.alt).toBe('Labrador Retriever')
+    const blankAlt = toCardProps(
+      { ...base, category: null, featuredImage: { url: '/media/a.jpg', altText: '  ' } },
+      'https://divet.ro',
+    )
+    expect(blankAlt.image?.alt).toBe('Labrador Retriever')
   })
 
   it('fara imagine: image null; fara valori: meta null', () => {

@@ -11,6 +11,8 @@ import DivetLayout from './DivetLayout'
 import Breadcrumbs from './Breadcrumbs'
 import FaqSection from './FaqSection'
 import { DV_PROSE } from './prose'
+import ProseHtml from './ProseHtml'
+import { pickAlt } from '@/lib/article-images'
 import { resolveImageUrl, formatDateLong } from '../fauna/utils'
 import type { CompareRow } from '@/lib/comparison'
 import { differingRows } from '@/lib/comparison'
@@ -42,15 +44,17 @@ type Props = {
   }
 }
 
-function Card({ item, siteUrl, label }: { item: ComparedItem; siteUrl: string; label: string }) {
+/** lcp: imaginea primei fise e candidatul LCP (preload + fetchpriority="high"); restul imaginilor raman lazy. */
+function Card({ item, siteUrl, label, lcp = false }: { item: ComparedItem; siteUrl: string; label: string; lcp?: boolean }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-[10px] border border-dv-border bg-dv-surface">
       {item.image ? (
         <div className="relative aspect-[4/3] bg-dv-sunken">
           <Image
             src={resolveImageUrl(item.image.url, siteUrl)}
-            alt={item.image.altText ?? item.title}
+            alt={pickAlt(item.image.altText, item.title)}
             fill
+            {...(lcp ? { preload: true, fetchPriority: 'high' as const } : {})}
             sizes="(min-width: 768px) 400px, 100vw"
             className="object-cover"
           />
@@ -106,8 +110,8 @@ export default function DivetComparison({ site, title, contentHtml, verdict, a, 
         ) : null}
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <Card item={a} siteUrl={site.siteUrl} label="Fișa A" />
-          <Card item={b} siteUrl={site.siteUrl} label="Fișa B" />
+          <Card item={a} siteUrl={site.siteUrl} label="Fișa A" lcp />
+          <Card item={b} siteUrl={site.siteUrl} label="Fișa B" lcp={!a.image} />
         </div>
 
         {verdict ? (
@@ -148,7 +152,7 @@ export default function DivetComparison({ site, title, contentHtml, verdict, a, 
           </section>
         ) : null}
 
-        <div className={`${DV_PROSE} mt-8 max-w-[720px]`} dangerouslySetInnerHTML={{ __html: html }} />
+        <ProseHtml className={`${DV_PROSE} mt-8 max-w-[720px]`} html={html} fallbackAlt={title} prioritizeFirstImage={!a.image && !b.image} />
         <div className="max-w-[720px]">
           <FaqSection items={faqItems} />
         </div>

@@ -8,6 +8,7 @@
 import DivetLayout from './DivetLayout'
 import Breadcrumbs from './Breadcrumbs'
 import { DV_PROSE } from './prose'
+import ProseHtml from './ProseHtml'
 
 export default function DivetPageTemplate({
   page,
@@ -29,7 +30,7 @@ export default function DivetPageTemplate({
           <h1 className="font-dv-display text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-balance sm:text-[44px]">
             {page.title}
           </h1>
-          <div className={`${DV_PROSE} mt-6`} dangerouslySetInnerHTML={{ __html: page.contentHtml }} />
+          <ProseHtml className={`${DV_PROSE} mt-6`} html={page.contentHtml} fallbackAlt={page.title} prioritizeFirstImage />
         </article>
       </div>
     </DivetLayout>
