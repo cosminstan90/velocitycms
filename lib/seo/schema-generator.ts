@@ -4,6 +4,7 @@
  */
 
 import { buildPostPath } from './canonical-builder'
+import { reviewInfo, reviewerSchemaNode } from '../review'
 
 // ─── Input types (subset of Prisma models + relations) ────────────────────────
 
@@ -209,16 +210,12 @@ function buildArticleSchema(
     article['@type'] = ['Article', 'MedicalWebPage']
     article.audience = { '@type': 'Audience', audienceType: 'Proprietari de animale de companie' }
     const subject = (post.title.split(/:\s|\s[-–—]\s/)[0] ?? post.title).trim()
-    if (post.reviewedBy?.slug && post.reviewedAt) {
-      const reviewerUrl = resolveUrl(site, `/autor/${post.reviewedBy.slug}`)
-      article.reviewedBy = {
-        '@type': 'Person',
-        '@id': `${reviewerUrl}/#person`,
-        name: post.reviewedBy.name ?? post.reviewedBy.slug,
-        url: reviewerUrl,
-        ...(post.reviewedBy.title && { jobTitle: post.reviewedBy.title }),
-      }
-      article.lastReviewed = isoDate(post.reviewedAt)
+    // Recenzentul si data revizuirii vin impreuna (lib/review.ts); altfel nicio cheie reviewedBy/lastReviewed.
+    const review = reviewInfo(post.reviewedBy, post.reviewedAt)
+    const reviewer = reviewerSchemaNode(review, (path) => resolveUrl(site, path))
+    if (review && reviewer) {
+      article.reviewedBy = reviewer
+      article.lastReviewed = isoDate(review.reviewedAt)
     }
     if (post.category.slug === 'boli') article.about = { '@type': 'MedicalCondition', name: subject }
     else if (post.category.slug === 'simptome') article.about = { '@type': 'MedicalSignOrSymptom', name: subject }

@@ -9,6 +9,9 @@ import { notFound } from 'next/navigation'
 import { CARD_META_KEYS } from '@/lib/fields'
 import { withContentMeta } from '@/lib/category-content'
 import { categoryRobots } from '@/lib/category-visibility-data'
+import { TEAM_PAGE_SLUG, buildTeamPersonNodes, appendToGraph } from '@/lib/team'
+import { getTeamMembers } from '@/lib/team-data'
+import TeamSection from '@/components/frontend/templates/divet/TeamSection'
 
 export const dynamic = 'force-dynamic'
 
@@ -213,7 +216,12 @@ export default async function SlugPage({ params, searchParams }: Props) {
       updatedAt: page.updatedAt,
       canonicalUrl: page.canonicalUrl ?? null,
     }
-    const schema = generatePageSchema(schemaPage, siteData)
+    // /echipa: membrii echipei (utilizatori reali cu profil public) randati din cod sub textul paginii, cu Person in JSON-LD.
+    const team = slug === TEAM_PAGE_SLUG && site?.template === 'divet' ? await getTeamMembers(page.siteId) : []
+    const schema = appendToGraph(
+      generatePageSchema(schemaPage, siteData),
+      buildTeamPersonNodes(team, siteData.siteUrl, siteData.siteName)
+    )
 
     return (
       <>
@@ -225,7 +233,9 @@ export default async function SlugPage({ params, searchParams }: Props) {
           template={site?.template ?? 'default'}
           page={{ title: page.title, contentHtml: page.contentHtml }}
           site={{ siteName: siteData.siteName, siteUrl: siteData.siteUrl }}
-        />
+        >
+          {team.length > 0 ? <TeamSection members={team} siteUrl={siteData.siteUrl} /> : null}
+        </StaticPageTemplate>
       </>
     )
   }
