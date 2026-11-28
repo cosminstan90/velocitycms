@@ -39,7 +39,7 @@ export const listingPath = (l: { type: ListingType; citySlug: string; slug: stri
   `${cityListPath(l.type, l.citySlug)}/${l.slug}`
 
 /** Slug-uri de nivel radacina pe care nicio categorie nu le poate folosi (rute statice ale aplicatiei). */
-export const RESERVED_ROOT_SLUGS = ['director']
+export const RESERVED_ROOT_SLUGS = ['director', 'vcms-paginare']
 export const isReservedRootSlug = (slug: string) => RESERVED_ROOT_SLUGS.includes(slug)
 
 // ── Telefon, site, e-mail ───────────────────────────────────────────────────

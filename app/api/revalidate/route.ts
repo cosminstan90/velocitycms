@@ -21,6 +21,7 @@
 
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
+import { applyRevalidation, planPostRevalidation } from '@/lib/revalidate-content'
 
 interface RevalidateBody {
   secret?: string
@@ -55,10 +56,18 @@ export async function POST(req: NextRequest) {
       revalidated.push(`tag:${tag}`)
     }
 
-    // Path-based invalidation
+    // Path-based invalidation. Un drum literal (/caini/rase/doberman) se revalideaza fara `type`
+    // (cu 'page' Next cauta tagul `/caini/rase/doberman/page`, care nu exista); un tipar
+    // (/[slug]/[subSlug]) se trece ca fisier de ruta, cu grupul (frontend).
     if (path) {
-      revalidatePath(path, 'page')
-      revalidated.push(`path:${path}`)
+      if (path.includes('[')) {
+        const pattern = path.startsWith('/(') ? path : `/(frontend)${path}`
+        revalidatePath(pattern, 'page')
+        revalidated.push(`pattern:${pattern}`)
+      } else {
+        revalidatePath(path)
+        revalidated.push(`path:${path}`)
+      }
     }
 
     // Type shortcuts
@@ -69,18 +78,11 @@ export async function POST(req: NextRequest) {
         break
 
       case 'post':
-        // Post pages also affect the homepage (latest posts) and blog listing
-        if (path) {
-          revalidatePath('/', 'page')
-          revalidatePath('/blog', 'page')
-          revalidated.push('path:/', 'path:/blog')
-        }
-        break
-
       case 'category':
+        // Listele din tot site-ul: home, /index-a-z, /liste*, /comparatie*, etichete, autori, sitemap.
         if (path) {
-          revalidatePath('/', 'page')
-          revalidated.push('path:/')
+          const plan = planPostRevalidation([])
+          revalidated.push(...applyRevalidation(plan).map((p) => `path:${p}`))
         }
         break
 

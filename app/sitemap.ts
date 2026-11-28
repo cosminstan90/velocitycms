@@ -4,7 +4,8 @@ import { getListsOverview } from '@/lib/lists-data'
 import { contentDate } from '@/lib/content-date'
 import { buildSitemapEntries, type SitemapInput } from '@/lib/sitemap-builder'
 
-export const dynamic = 'force-dynamic'
+// Static (ISR): regenerated hourly and on demand when content is published (lib/revalidate-content.ts).
+export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seo = await prisma.seoSettings.findFirst()

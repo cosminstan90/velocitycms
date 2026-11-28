@@ -5,7 +5,13 @@ import { getList } from '@/lib/lists'
 import { getListsOverview } from '@/lib/lists-data'
 import { getToolsSite } from '@/lib/tools/site'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
+
+// Generate on first request, then cache (ISR); no DB access needed at build time.
+export async function generateStaticParams() {
+  return []
+}
 
 type Props = { params: Promise<{ slug: string }> }
 

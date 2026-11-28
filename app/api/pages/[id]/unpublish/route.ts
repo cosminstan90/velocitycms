@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { hasSiteAccess } from '@/lib/site-access'
+import { revalidatePages } from '@/lib/revalidate-content'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -18,6 +19,8 @@ export async function POST(req: NextRequest, { params }: Params) {
     data: { status: 'DRAFT', publishedAt: null },
     select: { id: true, slug: true, status: true, publishedAt: true },
   })
+
+  revalidatePages([page.slug])
 
   return NextResponse.json({ page: updated })
 }

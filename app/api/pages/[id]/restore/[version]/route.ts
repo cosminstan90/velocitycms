@@ -3,6 +3,7 @@ import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { hasSiteAccess } from '@/lib/site-access'
 import { appendRevision, type Revision } from '@/lib/revisions'
+import { revalidatePages } from '@/lib/revalidate-content'
 
 type Params = { params: Promise<{ id: string; version: string }> }
 
@@ -43,6 +44,8 @@ export async function POST(req: NextRequest, { params }: Params) {
     },
     select: { id: true, title: true, contentJson: true, contentHtml: true, metaTitle: true, metaDescription: true, updatedAt: true },
   })
+
+  if (page.status === 'PUBLISHED') revalidatePages([page.slug])
 
   return NextResponse.json({ page: updated, restoredFrom: versionNum })
 }

@@ -13,13 +13,13 @@ import { TEAM_PAGE_SLUG, buildTeamPersonNodes, appendToGraph } from '@/lib/team'
 import { getTeamMembers } from '@/lib/team-data'
 import TeamSection from '@/components/frontend/templates/divet/TeamSection'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 const POSTS_PER_PAGE = 12
 
 type Props = {
-  params: Promise<{ slug: string }>
-  searchParams: Promise<{ page?: string }>
+  params: Promise<{ slug: string ; page?: string }>
 }
 
 export async function generateStaticParams() {
@@ -87,9 +87,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: 'Pagină negăsită' }
 }
 
-export default async function SlugPage({ params, searchParams }: Props) {
-  const { slug } = await params
-  const { page: pageParam } = await searchParams
+export default async function SlugPage({ params }: Props) {
+  // `page` exista doar pe ruta interna /vcms-paginare/[page]/... (rescriere ?page=N din proxy.ts);
+  // pe URL-ul canonic lipseste, deci pagina 1 ramane statica (ISR).
+  const { slug, page: pageParam } = await params
   const currentPage = parsePageParam(pageParam)
   const skip = (currentPage - 1) * POSTS_PER_PAGE
 

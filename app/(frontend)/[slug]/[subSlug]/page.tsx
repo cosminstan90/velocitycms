@@ -17,20 +17,18 @@ import { generatePostSchema, generateCategorySchema } from '@/lib/seo/schema-gen
 import { buildCanonicalUrl } from '@/lib/seo/canonical-builder'
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
-import { headers } from 'next/headers'
 import { findLegacyRedirect } from '@/lib/legacy-redirects'
-import { getSiteIdFromHostname } from '@/lib/site'
 import { CARD_META_KEYS } from '@/lib/fields'
 import { withContentMeta } from '@/lib/category-content'
 import { categoryRobots } from '@/lib/category-visibility-data'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 const POSTS_PER_PAGE = 12
 
 type Props = {
-  params: Promise<{ slug: string; subSlug: string }>
-  searchParams: Promise<{ page?: string }>
+  params: Promise<{ slug: string; subSlug: string ; page?: string }>
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -71,13 +69,15 @@ async function mapPostsWithImages(posts: Array<{ id: string; featuredImageId: st
   })
 }
 
-/** Active site: by request host, falling back to the only root category with this slug. */
+/**
+ * Site-ul activ: singura categorie radacina cu acest slug, altfel site-ul activ.
+ * Fara headers(): pagina e ISR (statica), iar un API dinamic ar face randarea 500 in productie.
+ */
 async function resolveSiteId(groupSlug: string): Promise<string | null> {
-  const host = (await headers()).get('host') ?? ''
-  const bySite = host ? await getSiteIdFromHostname(host).catch(() => null) : null
-  if (bySite) return bySite
   const roots = await prisma.category.findMany({ where: { slug: groupSlug, parentId: null }, select: { siteId: true }, take: 2 })
-  return roots.length === 1 ? roots[0].siteId : null
+  if (roots.length === 1) return roots[0].siteId
+  const site = await prisma.site.findFirst({ where: { isActive: true }, orderBy: { createdAt: 'asc' }, select: { id: true } })
+  return site?.id ?? null
 }
 
 // ─── generateStaticParams ─────────────────────────────────────────────────────
@@ -161,9 +161,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // ─── Page component ───────────────────────────────────────────────────────────
 
-export default async function CategorySlugPage({ params, searchParams }: Props) {
-  const { slug: categorySlug, subSlug: slug } = await params
-  const { page: pageParam } = await searchParams
+export default async function CategorySlugPage({ params }: Props) {
+  // `page` exista doar pe ruta interna /vcms-paginare/[page]/... (rescriere ?page=N din proxy.ts);
+  // pe URL-ul canonic lipseste, deci pagina 1 ramane statica (ISR).
+  const { slug: categorySlug, subSlug: slug, page: pageParam } = await params
   const currentPage = parsePageParam(pageParam)
   const skip = (currentPage - 1) * POSTS_PER_PAGE
 

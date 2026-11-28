@@ -7,7 +7,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { timingSafeEqual } from 'crypto'
 import { prisma } from '@/lib/prisma'
-import { revalidateNavigation } from '@/lib/navigation'
+import { revalidatePosts } from '@/lib/revalidate-content'
 import { processImage, saveProcessedImage, generateAltText } from '@/lib/media/image-processor'
 import { siteUploadDir, sitePublicPrefix } from '@/lib/media/storage'
 import { calculateGeoScore } from '@/lib/seo/geo-scorer'
@@ -15,7 +15,6 @@ import { generatePostSchema } from '@/lib/seo/schema-generator'
 import { addSpeakableSchema, getFaqItemCount } from '@/lib/seo/speakable-schema'
 import { serverHtmlToTiptapJson } from '@/lib/tiptap/server-html-parser'
 import { getSmartScheduledAt } from '@/lib/publisher/scheduler'
-import { revalidatePath } from 'next/cache'
 import { buildPublicPath, humanizeSlug } from '@/lib/publisher-paths'
 import fs from 'fs/promises'
 import { Prisma } from '@prisma/client'
@@ -352,9 +351,10 @@ export async function POST(req: NextRequest) {
   )
 
   // ── Find existing post (needed before scheduling decisions) ─────────────
+  const existingInclude = { category: { select: { slug: true, parent: { select: { slug: true } } } } } as const
   const existing = publisherPageId
-    ? await prisma.post.findFirst({ where: { siteId, publisherPageId } })
-    : await prisma.post.findFirst({ where: { siteId, slug } })
+    ? await prisma.post.findFirst({ where: { siteId, publisherPageId }, include: existingInclude })
+    : await prisma.post.findFirst({ where: { siteId, slug }, include: existingInclude })
 
   // ── Smart scheduler ──────────────────────────────────────────────────────
   // The scheduler spaces NEW publications; it must never unpublish a live post.
@@ -494,13 +494,16 @@ export async function POST(req: NextRequest) {
 
   // ── Revalidate public paths ─────────────────────────────────────────────
   const publicPath = buildPublicPath({ categorySlug, subCategorySlug, postSlug: post.slug })
-  revalidateNavigation()
-  try {
-    revalidatePath(publicPath)
-    revalidatePath('/sitemap.xml')
-  } catch {
-    // Non-fatal in development
-  }
+  // Drumul nou + cel vechi (daca articolul era deja publicat), categoriile lor si listele site-ului.
+  const newCategory = categorySlug
+    ? subCategorySlug
+      ? { slug: subCategorySlug, parent: { slug: categorySlug } }
+      : { slug: categorySlug, parent: null }
+    : null
+  revalidatePosts([
+    { slug: post.slug, category: newCategory },
+    ...(existing?.status === 'PUBLISHED' ? [{ slug: existing.slug, category: existing.category }] : []),
+  ])
 
   const publicUrl = `${siteData.siteUrl}${publicPath}`
 
