@@ -58,7 +58,7 @@ export default function FeaturedSection({ posts }: { posts: HomePost[] }) {
               >
                 <div className="relative size-[92px] shrink-0 overflow-hidden rounded-xl bg-dv-sunken">
                   {p.image ? (
-                    <Image src={p.image.url} alt="" fill sizes="92px" className="object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
+                    <Image src={p.image.url} alt={p.image.alt} fill sizes="92px" className="object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
                   ) : null}
                 </div>
                 <div className="flex min-w-0 flex-col justify-center">

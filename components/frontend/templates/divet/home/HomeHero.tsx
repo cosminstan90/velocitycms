@@ -6,8 +6,13 @@ import { HOME_INTRO } from '@/lib/home-content'
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-dv-accent'
 
+// Prima fotografie apare de doua ori (mozaic desktop / banda mobil, una ascunsa prin CSS). Acelasi `sizes`
+// pe ambele => browserul alege acelasi URL din srcset si il descarca o singura data, iar cele doua
+// preload-uri sunt identice (React le deduplica).
+const LCP_SIZES = '(min-width: 1024px) 34vw, 70vw'
+
 /** Un tile din mozaic: fotografie pe tot cardul, eticheta de grup si numele fisei peste un degrade. */
-function MosaicTile({ post, className, priority, sizes }: { post: HomePost; className: string; priority?: boolean; sizes: string }) {
+function MosaicTile({ post, className, lcp, sizes }: { post: HomePost; className: string; lcp?: boolean; sizes: string }) {
   return (
     <Link
       href={post.href}
@@ -18,7 +23,7 @@ function MosaicTile({ post, className, priority, sizes }: { post: HomePost; clas
           src={post.image.url}
           alt={post.image.alt}
           fill
-          priority={priority}
+          {...(lcp ? { preload: true, fetchPriority: 'high' as const } : {})}
           sizes={sizes}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
@@ -84,7 +89,7 @@ export default function HomeHero({ home }: { home: HomeData }) {
               className="dv-rise hidden h-[440px] grid-cols-6 grid-rows-[1fr_1fr_1fr] gap-3 lg:grid"
               style={{ ['--d' as string]: 2 }}
             >
-              <MosaicTile post={mosaic[0]} priority sizes="(min-width:1024px) 34vw, 100vw" className="col-span-4 row-span-2" />
+              <MosaicTile post={mosaic[0]} lcp sizes={LCP_SIZES} className="col-span-4 row-span-2" />
               <MosaicTile post={mosaic[1]} sizes="18vw" className="col-span-2 row-span-1" />
               <MosaicTile post={mosaic[2]} sizes="18vw" className="col-span-2 row-span-2" />
               {mosaic[3] ? <MosaicTile post={mosaic[3]} sizes="22vw" className="col-span-2 row-span-1" /> : null}
@@ -93,7 +98,7 @@ export default function HomeHero({ home }: { home: HomeData }) {
             {/* Mobil: bandă derulabilă */}
             <div className="dv-scrollx dv-rise -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:hidden" style={{ ['--d' as string]: 3 }}>
               {mosaic.map((p, i) => (
-                <MosaicTile key={p.href} post={p} priority={i === 0} sizes="70vw" className="h-[210px] w-[68vw] max-w-[300px] shrink-0 snap-start" />
+                <MosaicTile key={p.href} post={p} lcp={i === 0} sizes={i === 0 ? LCP_SIZES : '70vw'} className="h-[210px] w-[68vw] max-w-[300px] shrink-0 snap-start" />
               ))}
             </div>
           </>

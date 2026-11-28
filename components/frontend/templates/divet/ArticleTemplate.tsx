@@ -20,6 +20,8 @@ import BehaviorProfile from './BehaviorProfile'
 import RelatedArticles from './RelatedArticles'
 import FaqSection from './FaqSection'
 import { DV_PROSE } from './prose'
+import ProseHtml from './ProseHtml'
+import { pickAlt } from '@/lib/article-images'
 import { resolveImageUrl, formatDateLong, getAuthorInitials } from '../fauna/utils'
 import { splitFieldValues, ratingToPercent, iucnLabel } from '@/lib/fields'
 import { extractToc, addHeadingIds, readingTimeMinutes } from '@/lib/article-html'
@@ -105,7 +107,7 @@ function Avatar({
     <span className="relative block size-10 shrink-0 overflow-hidden rounded-full bg-dv-sunken">
       <Image
         src={resolveImageUrl(author.photo, siteUrl)}
-        alt={author.name ?? ''}
+        alt={pickAlt(author.name, author.email)}
         fill
         sizes="40px"
         className="object-cover"
@@ -167,10 +169,13 @@ export default function ArticleTemplate({
 
   // [&_.faq-block]:hidden: FAQ-ul scris in editor lasa in contentHtml un .faq-block fara text
   // vizibil (textul e in atributul innerhtml); FAQ-ul se randeaza din contentJson de FaqSection.
+  // Imaginile din text: width/height din Media, alt, lazy; prima e candidat LCP doar fara imagine reprezentativa.
   const prose = (
-    <div
+    <ProseHtml
       className={`${DV_PROSE} [&_.faq-block]:hidden`}
-      dangerouslySetInnerHTML={{ __html: html }}
+      html={html}
+      fallbackAlt={post.title}
+      prioritizeFirstImage={!hasImage}
     />
   )
 
@@ -231,11 +236,13 @@ export default function ArticleTemplate({
 
             {post.featuredImage ? (
               <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] border border-dv-border bg-dv-sunken">
+                {/* Candidatul LCP: preload in <head> + fetchpriority="high" (priority e depreciat in Next 16). */}
                 <Image
                   src={resolveImageUrl(post.featuredImage.url, site.siteUrl)}
-                  alt={post.featuredImage.altText ?? post.title}
+                  alt={pickAlt(post.featuredImage.altText, post.title)}
                   fill
-                  priority
+                  preload
+                  fetchPriority="high"
                   sizes="(min-width: 1024px) 400px, 100vw"
                   className="object-cover"
                 />
@@ -337,7 +344,7 @@ export default function ArticleTemplate({
               image: p.featuredImage
                 ? {
                     url: resolveImageUrl(p.featuredImage.url, site.siteUrl),
-                    alt: p.featuredImage.altText ?? p.title,
+                    alt: pickAlt(p.featuredImage.altText, p.title),
                   }
                 : null,
             }))}

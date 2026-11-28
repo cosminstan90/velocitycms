@@ -1,5 +1,6 @@
 import { buildPostPath } from '@/lib/seo/canonical-builder'
 import { cardMeta } from '@/lib/fields'
+import { pickAlt } from '@/lib/article-images'
 import type { ArticleCardProps } from '@/components/frontend/templates/divet/ArticleCard'
 
 export type PostListItem = {
@@ -24,7 +25,7 @@ export function toCardProps(post: PostListItem, siteUrl: string): ArticleCardPro
     kicker: post.category?.name ?? null,
     meta: cardMeta(post.fieldValues ?? []),
     image: post.featuredImage
-      ? { url: resolveMediaUrl(post.featuredImage.url, siteUrl), alt: post.featuredImage.altText ?? post.title }
+      ? { url: resolveMediaUrl(post.featuredImage.url, siteUrl), alt: pickAlt(post.featuredImage.altText, post.title) }
       : null,
   }
 }
