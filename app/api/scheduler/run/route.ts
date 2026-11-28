@@ -11,8 +11,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { revalidateNavigation } from '@/lib/navigation'
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidatePosts } from '@/lib/revalidate-content'
 import { notifyPostPublished } from '@/lib/notifications/email-service'
 import { buildPostPath } from '@/lib/seo/canonical-builder'
 import { pingIndexNow } from '@/lib/indexnow'
@@ -66,31 +65,8 @@ export async function GET(req: NextRequest) {
       })
 
       // ── ISR invalidation ─────────────────────────────────────────────────
-      revalidateNavigation()
-      try {
-        revalidateTag('homepage', { expire: 0 })
-        revalidateTag('posts', { expire: 0 })
-        revalidateTag(`post-${post.id}`, { expire: 0 })
-        revalidateTag(`post-${post.slug}`, { expire: 0 })
-        revalidatePath('/', 'page')
-        revalidatePath('/blog', 'page')
-
-        if (post.category) {
-          revalidateTag(`category-${post.categoryId}`, { expire: 0 })
-          if (post.category.parent) {
-            revalidatePath(`/${post.category.parent.slug}`, 'page')
-            revalidatePath(`/${post.category.parent.slug}/${post.category.slug}`, 'page')
-            revalidatePath(`/${post.category.parent.slug}/${post.category.slug}/${post.slug}`, 'page')
-          } else {
-            revalidatePath(`/${post.category.slug}`, 'page')
-            revalidatePath(`/${post.category.slug}/${post.slug}`, 'page')
-          }
-        } else {
-          revalidatePath(`/blog/${post.slug}`, 'page')
-        }
-      } catch {
-        // revalidation errors are non-fatal
-      }
+      // Articolul nou apare fara redeploy: drumul lui, categoria, grupul, home, /index-a-z, /liste, sitemap.
+      revalidatePosts([post])
 
       // ── Email notification (fire-and-forget) ──────────────────────────────
       notifyPostPublished(post.siteId, {

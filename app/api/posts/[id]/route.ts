@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath, revalidateTag } from 'next/cache'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
-import { revalidateNavigation } from '@/lib/navigation'
+import { revalidatePosts } from '@/lib/revalidate-content'
 import { hasSiteAccess } from '@/lib/site-access'
 import { findInvalidSiteRef } from '@/lib/site-refs'
 import { slugify } from '@/lib/slugify'
@@ -40,7 +39,10 @@ export async function PUT(req: NextRequest, { params }: Params) {
   const { id } = await params
   const body = await req.json()
 
-  const post = await prisma.post.findUnique({ where: { id } })
+  const post = await prisma.post.findUnique({
+    where: { id },
+    include: { category: { select: { slug: true, parent: { select: { slug: true } } } } },
+  })
   if (!post || !(await hasSiteAccess(session.user.id, post.siteId))) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
   if (body.tagIds === null) return NextResponse.json({ error: 'Invalid tagIds' }, { status: 400 })
@@ -119,45 +121,16 @@ export async function PUT(req: NextRequest, { params }: Params) {
       }),
     },
     include: {
-      category: { select: { id: true, name: true, slug: true } },
+      category: { select: { id: true, name: true, slug: true, parent: { select: { name: true, slug: true } } } },
       author: { select: { id: true, name: true, email: true, title: true } },
       tags: { include: { tag: true } },
     },
   })
 
-  revalidateNavigation()
-
-  try {
-    revalidateTag('homepage', { expire: 0 })
-    revalidateTag('posts', { expire: 0 })
-    revalidateTag(`post-${id}`, { expire: 0 })
-    revalidateTag(`post-${updated.slug}`, { expire: 0 })
-    if (updated.categoryId) {
-      revalidateTag(`category-${updated.categoryId}`, { expire: 0 })
-    }
-
-    revalidatePath('/', 'page')
-    revalidatePath('/blog', 'page')
-
-    if (updated.categoryId) {
-      const category = await prisma.category.findUnique({ where: { id: updated.categoryId } })
-      if (category) {
-        revalidatePath(`/${category.slug}`, 'page')
-        if (category.parentId) {
-          const parent = await prisma.category.findUnique({ where: { id: category.parentId } })
-          if (parent) {
-            revalidatePath(`/${parent.slug}/${category.slug}`, 'page')
-            revalidatePath(`/${parent.slug}/${category.slug}/${updated.slug}`, 'page')
-          }
-        } else {
-          revalidatePath(`/${category.slug}/${updated.slug}`, 'page')
-        }
-      }
-    } else {
-      revalidatePath(`/blog/${updated.slug}`, 'page')
-    }
-  } catch {
-    // ignore in dev
+  // Paginile publice se schimba doar daca articolul era sau devine publicat (nu la salvarea unei ciorne).
+  // Se invalideaza si drumul vechi: slugul sau categoria se pot schimba.
+  if (post.status === 'PUBLISHED' || updated.status === 'PUBLISHED') {
+    revalidatePosts([post, updated])
   }
 
   // ── Auto GEO scoring ────────────────────────────────────────────────────────

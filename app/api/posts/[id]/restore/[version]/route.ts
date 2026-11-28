@@ -3,6 +3,7 @@ import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { hasSiteAccess } from '@/lib/site-access'
 import { appendRevision, type Revision } from '@/lib/revisions'
+import { revalidatePosts } from '@/lib/revalidate-content'
 
 type Params = { params: Promise<{ id: string; version: string }> }
 
@@ -13,7 +14,10 @@ export async function POST(req: NextRequest, { params }: Params) {
   const { id, version } = await params
   const versionNum = parseInt(version)
 
-  const post = await prisma.post.findUnique({ where: { id } })
+  const post = await prisma.post.findUnique({
+    where: { id },
+    include: { category: { select: { slug: true, parent: { select: { slug: true } } } } },
+  })
   if (!post || !(await hasSiteAccess(session.user.id, post.siteId))) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
   const revisions = Array.isArray(post.revisions) ? (post.revisions as unknown as Revision[]) : []
@@ -47,6 +51,8 @@ export async function POST(req: NextRequest, { params }: Params) {
       metaTitle: true, metaDescription: true, updatedAt: true,
     },
   })
+
+  if (post.status === 'PUBLISHED') revalidatePosts([post])
 
   return NextResponse.json({ post: updated, restoredFrom: versionNum })
 }

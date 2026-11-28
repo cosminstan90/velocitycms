@@ -18,6 +18,7 @@ vi.mock('@/lib/navigation', () => ({ revalidateNavigation: vi.fn(), NAVIGATION_T
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn(), revalidateTag: vi.fn() }))
 
 import { revalidateNavigation } from '@/lib/navigation'
+import { revalidatePath } from 'next/cache'
 import { GET, PUT, DELETE } from './route'
 
 const ctx = { params: Promise.resolve({ id: 'p1' }) }
@@ -50,7 +51,30 @@ describe('/api/posts/[id] with access', () => {
     const res = await put({ title: 'New', categoryId: 'c1', tagIds: ['t1'], featuredImageId: 'm1' })
     expect(res.status).toBe(200)
     expect(prisma.post.update).toHaveBeenCalled()
+    // ciorna: nicio pagina publica nu se schimba, deci nu se invalideaza cache-ul ISR
+    expect(revalidateNavigation).not.toHaveBeenCalled()
+    expect(revalidatePath).not.toHaveBeenCalled()
+  })
+  it('PUT on a published post revalidates the old and the new public path', async () => {
+    prisma.post.findUnique.mockResolvedValue({
+      ...existing, status: 'PUBLISHED', slug: 'old', category: { slug: 'rase', parent: { slug: 'caini' } },
+    })
+    prisma.post.update.mockResolvedValue({
+      ...existing, status: 'PUBLISHED', slug: 'new', author: null, tags: [],
+      category: { id: 'c2', name: 'Rase', slug: 'rase', parent: { slug: 'pisici' } },
+    })
+    const res = await put({ slug: 'new', categoryId: 'c1' })
+    expect(res.status).toBe(200)
     expect(revalidateNavigation).toHaveBeenCalledTimes(1)
+    const paths = vi.mocked(revalidatePath).mock.calls.map((c) => c[0])
+    expect(paths).toEqual(expect.arrayContaining([
+      '/caini/rase/old', '/caini', '/caini/rase',
+      '/pisici/rase/new', '/pisici', '/pisici/rase',
+      '/', '/index-a-z', '/liste', '/sitemap.xml',
+    ]))
+    expect(revalidatePath).toHaveBeenCalledWith('/(frontend)/liste/[slug]', 'page')
+    // drumurile literale se revalideaza fara `type` (cu 'page' Next nu gaseste tagul)
+    expect(revalidatePath).not.toHaveBeenCalledWith('/caini/rase/old', 'page')
   })
   it('PUT 400 Invalid categoryId for a category of another site (no update)', async () => {
     prisma.category.findFirst.mockResolvedValue(null)

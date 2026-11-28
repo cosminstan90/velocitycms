@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidateTag } from 'next/cache'
+import { revalidateCategories } from '@/lib/revalidate-content'
 import { auth } from '@/auth'
-import { NAVIGATION_TAG } from '@/lib/navigation'
 import { prisma } from '@/lib/prisma'
 import { hasSiteAccess } from '@/lib/site-access'
 import { getSiteIdFromRequest } from '@/lib/site'
@@ -73,11 +72,8 @@ export async function POST(req: NextRequest) {
     data: { siteId, name, slug, description, metaTitle, metaDesc, parentId: parentId || null },
   })
 
-  try {
-    revalidateTag(NAVIGATION_TAG, { expire: 0 })
-  } catch {
-    // ignore in dev
-  }
+  // Meniul se schimba pe toate paginile; un 404 deja pus in cache la acest drum dispare.
+  revalidateCategories([])
 
   return NextResponse.json({ category }, { status: 201 })
 }

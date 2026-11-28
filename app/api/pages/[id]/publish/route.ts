@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { hasSiteAccess } from '@/lib/site-access'
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidatePages } from '@/lib/revalidate-content'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -20,14 +20,7 @@ export async function POST(req: NextRequest, { params }: Params) {
     select: { id: true, slug: true, status: true, publishedAt: true },
   })
 
-  try {
-    revalidateTag('homepage', { expire: 0 })
-    revalidateTag(`page-${id}`, { expire: 0 })
-    revalidatePath('/', 'page')
-    revalidatePath(`/${page.slug}`, 'page')
-  } catch {
-    // ignore in dev
-  }
+  revalidatePages([page.slug, updated.slug])
 
   return NextResponse.json({ page: updated })
 }
