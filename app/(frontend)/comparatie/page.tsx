@@ -12,12 +12,13 @@ import { CategoryDispatcher } from '@/components/frontend/TemplateDispatcher'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 const POSTS_PER_PAGE = 12
 
 type Props = {
-  searchParams: Promise<{ page?: string }>
+  params: Promise<{ page?: string }>
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,8 +41,10 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default async function ComparisonsListPage({ searchParams }: Props) {
-  const { page: pageStr } = await searchParams
+export default async function ComparisonsListPage({ params }: Props) {
+  // `page` exista doar pe ruta interna /vcms-paginare/[page]/... (rescriere ?page=N din proxy.ts);
+  // pe URL-ul canonic lipseste, deci pagina 1 ramane statica (ISR).
+  const { page: pageStr } = (await params) ?? {}
   const currentPage = parsePageParam(pageStr)
 
   const site = await prisma.site.findFirst({ where: { isActive: true } })

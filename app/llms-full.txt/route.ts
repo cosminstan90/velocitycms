@@ -3,7 +3,8 @@ import { buildPostPath } from '@/lib/seo/canonical-builder'
 import { htmlToPlainText } from '@/lib/html-text'
 import { HOME_INTRO } from '@/lib/home-content'
 
-export const dynamic = 'force-dynamic'
+// Static (ISR): regenerated hourly and on demand when content is published (lib/revalidate-content.ts).
+export const revalidate = 3600
 
 // Plafon de siguranta: llms-full.txt nu trebuie sa creasca nelimitat odata cu site-ul.
 const MAX_CHARS = 4_000_000

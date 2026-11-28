@@ -205,7 +205,7 @@ async function fetchHomeData(siteId: string, siteUrl: string): Promise<HomeData>
 /** Datele homepage-ului, cu cache; se invalideaza la publicare si la schimbarea categoriilor. */
 export function getHomeData(siteId: string, siteUrl: string): Promise<HomeData> {
   return unstable_cache(() => fetchHomeData(siteId, siteUrl), ['divet-home', siteId, siteUrl], {
-    revalidate: 900,
+    revalidate: 86400, // = ISR-ul paginilor; invalidat la cerere prin taguri (revalidateNavigation)
     tags: [NAVIGATION_TAG, POSTS_TAG],
   })()
 }

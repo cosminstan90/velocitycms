@@ -5,7 +5,8 @@ import Breadcrumbs from '@/components/frontend/templates/divet/Breadcrumbs'
 import { buildCollectionSchema } from '@/lib/seo/collection-schema'
 import { getToolsSite } from '@/lib/tools/site'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 const TOOLS = [
   {

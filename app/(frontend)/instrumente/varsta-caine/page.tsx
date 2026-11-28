@@ -3,7 +3,8 @@ import ToolPage from '@/components/frontend/templates/divet/ToolPage'
 import DogAgeCalculator from '@/components/tools/DogAgeCalculator'
 import { getToolsSite } from '@/lib/tools/site'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 const PATH = '/instrumente/varsta-caine'
 const TITLE = 'Vârsta câinelui în ani umani'

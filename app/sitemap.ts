@@ -7,7 +7,8 @@ import { buildDirectoryPaths } from '@/lib/director'
 import { isTagIndexable } from '@/lib/seo/tag-index'
 import { getListsOverview } from '@/lib/lists-data'
 
-export const dynamic = 'force-dynamic'
+// Static (ISR): regenerated hourly and on demand when content is published (lib/revalidate-content.ts).
+export const revalidate = 3600
 
 function latest(dates: Date[]): Date | undefined {
   return dates.reduce<Date | undefined>((max, d) => (!max || d > max ? d : max), undefined)

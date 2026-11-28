@@ -7,7 +7,8 @@ import { buildPostPath } from '@/lib/seo/canonical-builder'
 import { HOME_INTRO } from '@/lib/home-content'
 import type { Metadata } from 'next'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 export async function generateMetadata(): Promise<Metadata> {
   try {

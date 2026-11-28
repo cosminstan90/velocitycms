@@ -34,9 +34,22 @@ const nextConfig: NextConfig = {
   // The build output in .next/standalone includes a minimal server.js.
   output: 'standalone',
 
+  // ── Caching ───────────────────────────────────────────────────────────────
+  // Paginile ISR (revalidate = 86400) trimit `s-maxage=86400, stale-while-revalidate=604800`:
+  // stale-while-revalidate = expireTime - revalidate (7 zile de servire "stale" pentru un CDN).
+  expireTime: 86400 + 604800,
+  poweredByHeader: false,
+
   // ── Images ────────────────────────────────────────────────────────────────
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Coloana de continut are max 1100px; fara 2048/3840, crawlerele nu mai cer variante uriase
+    // (/_next/image?w=3840 coincidea cu depasirea memoriei si restarturile pm2).
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // Variantele optimizate raman 30 de zile in cache-ul de pe disc (implicit 4 h): mai putin sharp.
+    minimumCacheTTL: 2592000,
+    // Sursele sunt imagini de articol (<= cativa MB); limita protejeaza memoria procesului unic.
+    maximumResponseBody: 15_000_000,
     // In dezvoltare, uploadurile vin de pe localhost; optimizatorul blocheaza implicit IP-urile locale.
     dangerouslyAllowLocalIP: process.env.NODE_ENV !== 'production',
     // Doar hosturile folosite efectiv: uploaduri proprii + sursele de imagini ale articolelor (Wikimedia Commons, Unsplash).
@@ -47,6 +60,12 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'http', hostname: 'localhost' },
     ],
+  },
+
+  experimental: {
+    // Implicit sharp foloseste toate nucleele in paralel; pe un singur proces cu limita de memorie,
+    // 2 conversii simultane tin varfurile de RAM (libvips, in afara heap-ului V8) sub control.
+    imgOptConcurrency: 2,
   },
 
   // ── HTTP headers ──────────────────────────────────────────────────────────

@@ -7,7 +7,8 @@ import { buildCollectionSchema } from '@/lib/seo/collection-schema'
 import { getListsOverview } from '@/lib/lists-data'
 import { getToolsSite } from '@/lib/tools/site'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 export async function generateMetadata(): Promise<Metadata> {
   const { siteName, siteUrl } = await getToolsSite()

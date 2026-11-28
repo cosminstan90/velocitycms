@@ -8,7 +8,8 @@ import DivetLayout from '@/components/frontend/templates/divet/DivetLayout'
 import Breadcrumbs from '@/components/frontend/templates/divet/Breadcrumbs'
 import EmptyState from '@/components/frontend/templates/divet/EmptyState'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 type Entry = IndexItem & { group: string | null }
 
