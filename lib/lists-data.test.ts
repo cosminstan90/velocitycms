@@ -35,6 +35,22 @@ describe('getListsOverview', () => {
     expect(mici.availability).toMatchObject({ available: false, reason: 'too-few', count: 6 })
   })
 
+  it('dates each list by its newest member (updatedAt/publishedAt), not by the newest post of the group', async () => {
+    const big = Array.from({ length: MIN_LIST_ENTRIES }, (_, i) => ({
+      ...post(`mare-${i}`, { talie: 'Mare' }),
+      updatedAt: new Date(`2026-10-0${(i % 9) + 1}T00:00:00Z`),
+      publishedAt: new Date('2026-09-01T00:00:00Z'),
+    }))
+    // newer, but not in the "mari" list
+    const small = [{ ...post('mic-0', { talie: 'Mic' }), updatedAt: new Date('2026-11-27T00:00:00Z'), publishedAt: null }]
+    // publishedAt newer than updatedAt counts too
+    big[0] = { ...big[0], publishedAt: new Date('2026-10-15T00:00:00Z') }
+    prisma.post.findMany.mockResolvedValueOnce([...big, ...small]).mockResolvedValueOnce([])
+    const overview = await getListsOverview('s1')
+    expect(overview.find((o) => o.def.slug === 'rase-de-caini-mari')!.lastModified).toEqual(new Date('2026-10-15T00:00:00Z'))
+    expect(overview.find((o) => o.def.slug === 'rase-de-pisici-linistite')!.lastModified).toBeNull()
+  })
+
   it('queries only published, indexable fiches of the breeds subcategory, scoped to the site', async () => {
     prisma.post.findMany.mockResolvedValue([])
     await getListsOverview('s1')

@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma'
 import { LISTS, listAvailability, listMatches, type FieldMap, type ListAvailability, type ListDefinition, type ListGroup } from '@/lib/lists'
 import type { PostListItem } from '@/lib/post-card'
 import { CARD_META_KEYS } from '@/lib/fields'
+import { contentDate, latestDate } from '@/lib/content-date'
 
 export type ListMember = PostListItem & { fields: FieldMap }
 
@@ -9,6 +10,8 @@ export type ListOverview = {
   def: ListDefinition
   availability: ListAvailability
   members: ListMember[]
+  /** Cea mai recenta modificare (updatedAt/publishedAt) a fiselor din lista; null pentru o lista goala. */
+  lastModified: Date | null
 }
 
 const GROUPS: ListGroup[] = ['caini', 'pisici']
@@ -18,7 +21,9 @@ const GROUPS: ListGroup[] = ['caini', 'pisici']
 const CACHE_TTL_MS = process.env.NODE_ENV === 'test' ? 0 : 60_000
 const cache = new Map<string, { at: number; value: ListOverview[] }>()
 
-async function loadGroupPosts(siteId: string, group: ListGroup): Promise<ListMember[]> {
+type GroupPosts = { members: ListMember[]; modifiedAt: Map<string, Date> }
+
+async function loadGroupPosts(siteId: string, group: ListGroup): Promise<GroupPosts> {
   const posts = await prisma.post.findMany({
     where: { siteId, status: 'PUBLISHED', noIndex: false, category: { slug: 'rase', parent: { slug: group } } },
     orderBy: { title: 'asc' },
@@ -26,6 +31,8 @@ async function loadGroupPosts(siteId: string, group: ListGroup): Promise<ListMem
       title: true,
       slug: true,
       featuredImageId: true,
+      updatedAt: true,
+      publishedAt: true,
       category: { select: { name: true, slug: true, parent: { select: { slug: true } } } },
       fieldValues: { select: { value: true, fieldDefinition: { select: { fieldKey: true } } } },
     },
@@ -37,7 +44,13 @@ async function loadGroupPosts(siteId: string, group: ListGroup): Promise<ListMem
     : []
   const mediaById = new Map(media.map((m) => [m.id, m]))
 
-  return posts.map((p) => {
+  const modifiedAt = new Map<string, Date>()
+  for (const p of posts) {
+    const d = contentDate(p)
+    if (d) modifiedAt.set(p.slug, d)
+  }
+
+  const members = posts.map((p) => {
     const fields: FieldMap = {}
     for (const v of p.fieldValues) fields[v.fieldDefinition.fieldKey] = v.value
     const image = p.featuredImageId ? mediaById.get(p.featuredImageId) : undefined
@@ -50,6 +63,7 @@ async function loadGroupPosts(siteId: string, group: ListGroup): Promise<ListMem
       fields,
     }
   })
+  return { members, modifiedAt }
 }
 
 /** Toate listele cu disponibilitate si membri. Nu arunca: la eroare de baza de date intoarce o lista goala. */
@@ -82,17 +96,24 @@ export async function getListsForBreed(siteId: string | null, slug: string): Pro
 
 async function computeListsOverview(siteId: string): Promise<ListOverview[]> {
   try {
-    const byGroup = new Map<ListGroup, ListMember[]>()
+    const byGroup = new Map<ListGroup, GroupPosts>()
     for (const g of GROUPS) byGroup.set(g, await loadGroupPosts(siteId, g))
     return LISTS.map((def) => {
-      const groupPosts = byGroup.get(def.group) ?? []
+      const group = byGroup.get(def.group)
+      const groupPosts = group?.members ?? []
       const members = groupPosts.filter((p) => listMatches(def, p))
+      const lastModified = latestDate(members.map((m) => group?.modifiedAt.get(m.slug)))
       // Listele alese manual păstrează ordinea redacției.
       if (def.curated) {
         const order = new Map(def.curated.map((c, i) => [c.slug, i]))
         members.sort((x, y) => (order.get(x.slug) ?? 0) - (order.get(y.slug) ?? 0))
       }
-      return { def, availability: listAvailability(def, groupPosts.map((p) => ({ slug: p.slug, fields: p.fields }))), members }
+      return {
+        def,
+        availability: listAvailability(def, groupPosts.map((p) => ({ slug: p.slug, fields: p.fields }))),
+        members,
+        lastModified,
+      }
     })
   } catch {
     return []
