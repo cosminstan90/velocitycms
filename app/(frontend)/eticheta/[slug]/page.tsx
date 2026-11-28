@@ -1,21 +1,21 @@
 import { prisma } from '@/lib/prisma'
 import { ogImages } from '@/lib/default-og'
-import { parsePageParam } from '@/lib/pagination'
+import { parsePageParam, isPageOutOfRange } from '@/lib/pagination'
 import { TagDispatcher } from '@/components/frontend/TemplateDispatcher'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { CARD_META_KEYS } from '@/lib/fields'
-import { isTagIndexable } from '@/lib/seo/tag-index'
+import { TAG_PAGE_ROBOTS } from '@/lib/seo/tag-index'
 import { buildCollectionSchema } from '@/lib/seo/collection-schema'
 import { buildPostPath } from '@/lib/seo/canonical-builder'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 const POSTS_PER_PAGE = 12
 
 type Props = {
-  params: Promise<{ slug: string }>
-  searchParams: Promise<{ page?: string }>
+  params: Promise<{ slug: string ; page?: string }>
 }
 
 export async function generateStaticParams() {
@@ -45,22 +45,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = tag.metaDesc ?? tag.description ?? `Articole etichetate cu ${tag.name}`
   const canonical = `${siteUrl.replace(/\/$/, '')}/eticheta/${slug}`
 
-  const publishedCount = await prisma.post.count({
-    where: { status: 'PUBLISHED', siteId, tags: { some: { tagId: tag.id } } },
-  })
-
   return {
     title,
     description,
-    robots: isTagIndexable(publishedCount) ? undefined : { index: false, follow: true },
+    // Toate etichetele: noindex, follow (lib/seo/tag-index.ts)
+    robots: TAG_PAGE_ROBOTS,
     alternates: { canonical },
     openGraph: { title, description, url: canonical, images: ogImages(siteUrl) },
   }
 }
 
-export default async function TagPage({ params, searchParams }: Props) {
-  const { slug } = await params
-  const { page: pageParam } = await searchParams
+export default async function TagPage({ params }: Props) {
+  // `page` exista doar pe ruta interna /vcms-paginare/[page]/... (rescriere ?page=N din proxy.ts);
+  // pe URL-ul canonic lipseste, deci pagina 1 ramane statica (ISR).
+  const { slug, page: pageParam } = await params
   const currentPage = parsePageParam(pageParam)
   const skip = (currentPage - 1) * POSTS_PER_PAGE
 
@@ -89,6 +87,9 @@ export default async function TagPage({ params, searchParams }: Props) {
       where: { status: 'PUBLISHED', siteId: siteId!, tags: { some: { tagId: tag.id } } },
     }),
   ])
+  const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE)
+  // Pagina peste ultima: 404, nu o intrare ISR noua pe fiecare numar de pagina (pagina 1 e mereu valida).
+  if (isPageOutOfRange(currentPage, totalPages)) notFound()
 
   const imageIds = rawPosts.map((p) => p.featuredImageId).filter((id): id is string => !!id)
   const mediaMap = new Map(
@@ -135,7 +136,7 @@ export default async function TagPage({ params, searchParams }: Props) {
       template={template}
       tag={{ ...tag, description }}
       posts={posts}
-      pagination={{ currentPage, totalPages: Math.ceil(totalCount / POSTS_PER_PAGE), totalCount }}
+      pagination={{ currentPage, totalPages, totalCount }}
       site={{ siteName, siteUrl }}
       categories={navCategories}
       />

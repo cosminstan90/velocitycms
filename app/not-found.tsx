@@ -1,37 +1,13 @@
 import Link from 'next/link'
-import { headers } from 'next/headers'
 import { prisma } from '@/lib/prisma'
+import NotFoundLogger from '@/components/frontend/NotFoundLogger'
 
-async function log404(path: string, referer: string | null) {
-  try {
-    const site = await prisma.site.findFirst({
-      where: { isActive: true },
-      select: { id: true },
-    })
-    if (!site) return
-
-    await prisma.notFoundLog.upsert({
-      where: { siteId_path: { siteId: site.id, path } },
-      update: { hits: { increment: 1 }, lastSeen: new Date() },
-      create: {
-        siteId: site.id,
-        path,
-        referer,
-        hits: 1,
-        firstSeen: new Date(),
-        lastSeen: new Date(),
-      },
-    })
-  } catch {
-    // Non-fatal — never crash the 404 page due to logging
-  }
-}
-
+/**
+ * Pagina 404 nu foloseste headers()/cookies(): este randata si in interiorul rutelor ISR
+ * (notFound() dintr-o pagina statica), unde un API dinamic produce 500 in productie.
+ * Drumul cerut se jurnalizeaza din browser (NotFoundLogger -> /api/not-found-log/report).
+ */
 export default async function NotFound() {
-  const hdrs = await headers()
-  const path    = hdrs.get('x-pathname') ?? '/'
-  const referer = hdrs.get('referer') ?? null
-
   let siteName = 'VelocityCMS'
   try {
     const seo = await prisma.seoSettings.findFirst({ select: { siteName: true } })
@@ -39,9 +15,6 @@ export default async function NotFound() {
   } catch {
     // DB might not be available at build time
   }
-
-  // Log the 404 (non-critical — errors are swallowed inside log404)
-  await log404(path, referer)
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4">
@@ -66,6 +39,7 @@ export default async function NotFound() {
           </Link>
         </div>
         <p className="mt-10 text-xs text-gray-400">{siteName}</p>
+        <NotFoundLogger />
       </div>
     </div>
   )

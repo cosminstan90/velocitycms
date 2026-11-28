@@ -1,0 +1,19 @@
+{
+  "slug": "pisica-vomita",
+  "edits": [
+    {
+      "old": "Sursele diferă în privința frecvenței, deci medicul este cel care stabilește ce este normal pentru fiecare pisică.",
+      "new": "Pragurile de frecvență diferă între ghidurile veterinare, deci medicul este cel care stabilește ce este normal pentru fiecare pisică.",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Sursele consultate nu recomandă tratamente date la domiciliu fără indicația medicului.",
+      "new": "Tratamentele la domiciliu se dau doar la indicația medicului veterinar.",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [],
+  "notes": "Fără cifre noi; reformulări neutre. Propoziția următoare citează deja VCA (o dată pe lună), Merck și Cornell."
+}

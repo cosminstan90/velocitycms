@@ -1,0 +1,30 @@
+{
+  "slug": "schnauzer-pitic",
+  "edits": [
+    {
+      "old": "Nu am găsit un studiu de longevitate dedicat rasei, deci cifra rămâne orientativă.",
+      "new": "Studiile britanice dau valori mai precise: mediana de viață a fost de 11,6 ani în studiul VetCompass dedicat rasei (O'Neill et al., 2019) și de 13,3 ani într-o analiză pe 584.734 de câini (<a href=\"https://www.nature.com/articles/s41598-023-50458-w\">McMillan et al., 2024</a>).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Nu am cifre de prevalență din surse autoritare, deci nu le citez.",
+      "new": "În studiul VetCompass pe 1.972 de schnauzeri pitici din Marea Britanie, cele mai frecvente diagnostice au fost boala parodontală (17,4%) și supragreutatea sau obezitatea (8,3%) (<a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6376765/\">O'Neill et al., 2019</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://www.nature.com/articles/s41598-023-50458-w",
+      "title": "McMillan KM et al. (2024) Longevity of companion dog breeds: those at risk from early death. Scientific Reports 14:531 – Supplementary Table 3 (median survival per breed)",
+      "used_for": "mediana de viață 13,3 ani (Miniature Schnauzer, IC 95% 13,2–13,5; 7.693 vii + 1.977 decedați)"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6376765/",
+      "title": "O'Neill DG et al. (2019) Miniature Schnauzers under primary veterinary care in the UK in 2013: demography, mortality and disorders. Canine Genetics and Epidemiology 6:1",
+      "used_for": "mediana de viață 11,6 ani; boala parodontală 17,4%, supragreutate/obezitate 8,3% (n=1.972)"
+    }
+  ],
+  "notes": "Studiile nu dau prevalențe pentru pietre urinare, pancreatită, hiperlipidemie, PRA sau cataractă la rasă; fraza a fost înlocuită cu diagnosticele cele mai frecvente din studiul VetCompass. Câmpul speranta_viata („Peste 10 ani”) nu contrazice cifrele noi; nemodificat."
+}

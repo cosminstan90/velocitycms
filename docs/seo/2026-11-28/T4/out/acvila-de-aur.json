@@ -1,0 +1,30 @@
+{
+  "slug": "acvila-de-aur",
+  "edits": [
+    {
+      "old": "Sursele consultate nu oferă o cifră actuală pentru întreaga țară.",
+      "new": "Pentru întreaga țară, literatura științifică citează o estimare de 30–50 de perechi, de-a lungul Carpaților (Munteanu 2012, citat de <a href=\"https://biozoojournals.ro/nwjz/content/v15n1/nwjz_e181601_Stefanescu.pdf\">Ștefănescu și Bălescu, North-Western Journal of Zoology</a>).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "sursa nu este consecventă",
+      "new": "până la 32 de ani în sălbăticie, 46 în captivitate",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://biozoojournals.ro/nwjz/content/v15n1/nwjz_e181601_Stefanescu.pdf",
+      "title": "Ștefănescu & Bălescu, Predicting the distribution of Golden Eagle (Aquila chrysaetos) in Romania using Maxent method, North-Western Journal of Zoology 15(1), e181601",
+      "used_for": "30–50 perechi în România (Tucker 1994, Munteanu 2012)"
+    },
+    {
+      "url": "https://animaldiversity.org/accounts/Aquila_chrysaetos/",
+      "title": "Animal Diversity Web – Aquila chrysaetos",
+      "used_for": "longevitate: până la 32 de ani în sălbăticie, 46 în captivitate"
+    }
+  ],
+  "notes": "Estimarea de 30–50 perechi nu e recentă (Munteanu 2012); raportul art. 12 (EEA) nu a fost accesibil. A doua editare: celula de tabel „sursa nu este consecventă” (coloana ADW) — textul ADW dă 32 de ani în sălbăticie și 46 în captivitate, deși câmpul de interval din fișă dă 48; am folosit textul."
+}

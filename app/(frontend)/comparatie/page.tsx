@@ -5,19 +5,20 @@
  */
 
 import { prisma } from '@/lib/prisma'
-import { parsePageParam } from '@/lib/pagination'
+import { parsePageParam, isPageOutOfRange } from '@/lib/pagination'
 import { getCategoryContent } from '@/lib/category-content'
 import { isCategoryIndexable } from '@/lib/category-visibility'
 import { CategoryDispatcher } from '@/components/frontend/TemplateDispatcher'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 const POSTS_PER_PAGE = 12
 
 type Props = {
-  searchParams: Promise<{ page?: string }>
+  params: Promise<{ page?: string }>
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,8 +41,10 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default async function ComparisonsListPage({ searchParams }: Props) {
-  const { page: pageStr } = await searchParams
+export default async function ComparisonsListPage({ params }: Props) {
+  // `page` exista doar pe ruta interna /vcms-paginare/[page]/... (rescriere ?page=N din proxy.ts);
+  // pe URL-ul canonic lipseste, deci pagina 1 ramane statica (ISR).
+  const { page: pageStr } = (await params) ?? {}
   const currentPage = parsePageParam(pageStr)
 
   const site = await prisma.site.findFirst({ where: { isActive: true } })
@@ -69,6 +72,9 @@ export default async function ComparisonsListPage({ searchParams }: Props) {
       },
     }),
   ])
+  const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE)
+  // Pagina peste ultima: 404, nu o intrare ISR noua pe fiecare numar de pagina (pagina 1 e mereu valida).
+  if (isPageOutOfRange(currentPage, totalPages)) notFound()
 
   // Fetch featured images
   const imageIds = posts.map((p) => (p as any).featuredImageId).filter((id): id is string => !!id)
@@ -110,7 +116,7 @@ export default async function ComparisonsListPage({ searchParams }: Props) {
       posts={mappedPosts}
       pagination={{
         currentPage,
-        totalPages: Math.ceil(totalCount / POSTS_PER_PAGE),
+        totalPages,
         totalCount,
       }}
       site={{ siteName, siteUrl }}

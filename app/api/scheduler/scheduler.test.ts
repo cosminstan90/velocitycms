@@ -23,6 +23,7 @@ vi.mock('next/cache', () => ({ revalidatePath: vi.fn(), revalidateTag: vi.fn() }
 vi.mock('@/lib/notifications/email-service', () => ({ notifyPostPublished: vi.fn(async () => {}) }))
 
 import { revalidateNavigation } from '@/lib/navigation'
+import { revalidatePath } from 'next/cache'
 import { GET as calendar } from './calendar/route'
 import { GET as run } from './run/route'
 import { GET as getSettings, PUT as putSettings } from './settings/route'
@@ -98,6 +99,23 @@ describe('scheduler/run (cron secret path)', () => {
     const res = await run(get('/api/scheduler/run', { 'x-cron-secret': 'topsecret' }))
     expect(res.status).toBe(200)
     expect(revalidateNavigation).toHaveBeenCalledTimes(1)
+  })
+  it('a scheduled publish revalidates the article, its categories and the site-wide lists (no redeploy)', async () => {
+    prisma.post.findMany.mockResolvedValue([
+      {
+        id: 'p2', siteId: 's1', slug: 'doberman', title: 'Doberman', categoryId: 'c1', scheduledAt: new Date(),
+        category: { slug: 'rase', parentId: 'g1', parent: { slug: 'caini' } },
+      },
+    ])
+    prisma.schedulerLog.updateMany.mockResolvedValue({ count: 1 })
+    const res = await run(get('/api/scheduler/run', { 'x-cron-secret': 'topsecret' }))
+    expect(res.status).toBe(200)
+    const paths = vi.mocked(revalidatePath).mock.calls.filter((c) => c.length === 1).map((c) => c[0])
+    expect(paths).toEqual(expect.arrayContaining([
+      '/caini/rase/doberman', '/caini/rase', '/caini', '/', '/index-a-z', '/liste', '/sitemap.xml', '/feed.xml',
+    ]))
+    expect(revalidatePath).toHaveBeenCalledWith('/(frontend)/liste/[slug]', 'page')
+    expect(revalidatePath).toHaveBeenCalledWith('/(frontend)/vcms-paginare/[page]/[slug]/[subSlug]', 'page')
   })
 })
 

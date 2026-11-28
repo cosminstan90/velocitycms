@@ -20,6 +20,8 @@ import BehaviorProfile from './BehaviorProfile'
 import RelatedArticles from './RelatedArticles'
 import FaqSection from './FaqSection'
 import { DV_PROSE } from './prose'
+import ProseHtml from './ProseHtml'
+import { pickAlt } from '@/lib/article-images'
 import { resolveImageUrl, formatDateLong, getAuthorInitials } from '../fauna/utils'
 import { splitFieldValues, ratingToPercent, iucnLabel } from '@/lib/fields'
 import { extractToc, addHeadingIds, readingTimeMinutes } from '@/lib/article-html'
@@ -30,6 +32,18 @@ import { extractFaqItems } from '@/lib/faq'
 import { HEALTH_GROUP, HEALTH_KEYS } from '@/lib/health'
 import type { HealthLinks } from '@/lib/health-data'
 import { UrgencyBanner, HealthFacts, MedicalDisclaimer, HealthLinkList, ReviewedBy } from './HealthPanel'
+import ToolHint from './ToolHint'
+import {
+  planToolLinks,
+  insertAfterSection,
+  linkParagraphHtml,
+  dogAgeCopy,
+  foodSectionCopy,
+  foodCalloutCopy,
+  DOG_AGE_TOOL_PATH,
+  FOOD_TOOL_PATH,
+  LIFE_EXPECTANCY_KEY,
+} from '@/lib/tool-links'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -105,7 +119,7 @@ function Avatar({
     <span className="relative block size-10 shrink-0 overflow-hidden rounded-full bg-dv-sunken">
       <Image
         src={resolveImageUrl(author.photo, siteUrl)}
-        alt={author.name ?? ''}
+        alt={pickAlt(author.name, author.email)}
         fill
         sizes="40px"
         className="object-cover"
@@ -152,7 +166,31 @@ export default function ArticleTemplate({
 
   const toc = extractToc(post.contentHtml)
   // Termenii marcati din glosar devin link la prima aparitie (lib/glossary-autolink.ts)
-  const html = autolinkGlossary(addHeadingIds(post.contentHtml), GLOSSARY)
+  const glossaryHtml = autolinkGlossary(addHeadingIds(post.contentHtml), GLOSSARY)
+
+  // Linkuri contextuale spre instrumente (lib/tool-links.ts): calculatorul de varsta langa speranta de viata,
+  // verificatorul de alimente la finalul sectiunii de alimentatie sau intr-o caseta sub text.
+  const toolLinks = planToolLinks({
+    slug: post.slug,
+    groupSlug,
+    subSlug: parent && category ? category.slug : null,
+    contentHtml: post.contentHtml,
+    tagSlugs: post.tags.map((t) => t.tag.slug),
+  })
+  const html =
+    toolLinks.food?.kind === 'section'
+      ? insertAfterSection(
+          glossaryHtml,
+          toolLinks.food.headingText,
+          linkParagraphHtml(foodSectionCopy(post.slug, groupSlug), FOOD_TOOL_PATH)
+        )
+      : glossaryHtml
+  const hasLifeSpec = specs.some((s) => s.key === LIFE_EXPECTANCY_KEY)
+  const dogAgeLink = toolLinks.dogAge ? (
+    <Link href={DOG_AGE_TOOL_PATH} className="font-semibold text-dv-accent hover:underline focus-visible:outline-2 focus-visible:outline-dv-accent">
+      {dogAgeCopy(post.slug).anchor}
+    </Link>
+  ) : null
   const behaviorHasRatings = behavior.some((b) => ratingToPercent(b.value) !== null)
   const hasAside = behaviorHasRatings || toc.length >= 3
 
@@ -167,16 +205,24 @@ export default function ArticleTemplate({
 
   // [&_.faq-block]:hidden: FAQ-ul scris in editor lasa in contentHtml un .faq-block fara text
   // vizibil (textul e in atributul innerhtml); FAQ-ul se randeaza din contentJson de FaqSection.
+  // Imaginile din text: width/height din Media, alt, lazy; prima e candidat LCP doar fara imagine reprezentativa.
   const prose = (
-    <div
+    <ProseHtml
       className={`${DV_PROSE} [&_.faq-block]:hidden`}
-      dangerouslySetInnerHTML={{ __html: html }}
+      html={html}
+      fallbackAlt={post.title}
+      prioritizeFirstImage={!hasImage}
     />
   )
 
   const main = (
     <>
       {prose}
+      {toolLinks.food?.kind === 'callout' ? (
+        <div className="mt-6">
+          <ToolHint copy={foodCalloutCopy(post.slug)} href={FOOD_TOOL_PATH} />
+        </div>
+      ) : null}
       <FaqSection items={faqItems} />
     </>
   )
@@ -231,11 +277,13 @@ export default function ArticleTemplate({
 
             {post.featuredImage ? (
               <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] border border-dv-border bg-dv-sunken">
+                {/* Candidatul LCP: preload in <head> + fetchpriority="high" (priority e depreciat in Next 16). */}
                 <Image
                   src={resolveImageUrl(post.featuredImage.url, site.siteUrl)}
-                  alt={post.featuredImage.altText ?? post.title}
+                  alt={pickAlt(post.featuredImage.altText, post.title)}
                   fill
-                  priority
+                  preload
+                  fetchPriority="high"
                   sizes="(min-width: 1024px) 400px, 100vw"
                   className="object-cover"
                 />
@@ -268,7 +316,12 @@ export default function ArticleTemplate({
             </>
           ) : null}
 
-          <SpecGrid items={specs} heading={specHeading(groupSlug)} />
+          <SpecGrid
+            items={specs}
+            heading={specHeading(groupSlug)}
+            extras={dogAgeLink && hasLifeSpec ? { [LIFE_EXPECTANCY_KEY]: dogAgeLink } : undefined}
+          />
+          {toolLinks.dogAge && !hasLifeSpec ? <ToolHint copy={dogAgeCopy(post.slug)} href={DOG_AGE_TOOL_PATH} /> : null}
 
           {hasAside ? (
             <div className="grid items-start gap-8 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-9">
@@ -337,7 +390,7 @@ export default function ArticleTemplate({
               image: p.featuredImage
                 ? {
                     url: resolveImageUrl(p.featuredImage.url, site.siteUrl),
-                    alt: p.featuredImage.altText ?? p.title,
+                    alt: pickAlt(p.featuredImage.altText, p.title),
                   }
                 : null,
             }))}

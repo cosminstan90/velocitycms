@@ -263,6 +263,27 @@ describe('health articles: reviewedBy only with a real reviewer and date', () =>
     expect(node({ ...base(), reviewedBy: null, reviewedAt: '2026-11-01T00:00:00.000Z' })).not.toHaveProperty('reviewedBy')
   })
 
+  it('adds the credential and falls back to „Medic veterinar" when the profile has no title', () => {
+    const n = node({
+      ...base(),
+      reviewedBy: { name: 'Dr. Test', slug: 'dr-test', title: null, credentials: 'Calificare X' },
+      reviewedAt: '2026-11-01T00:00:00.000Z',
+    })
+    expect(n.reviewedBy).toMatchObject({
+      '@type': 'Person',
+      name: 'Dr. Test',
+      jobTitle: 'Medic veterinar',
+      url: 'https://divet.ro/autor/dr-test',
+      hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'Calificare X' },
+    })
+  })
+
+  it('emits no reviewedBy key at all when the reviewer has no name', () => {
+    const n = node({ ...base(), reviewedBy: { name: null, slug: 'x', title: null, credentials: null }, reviewedAt: '2026-11-01' })
+    expect(Object.keys(n)).not.toContain('reviewedBy')
+    expect(Object.keys(n)).not.toContain('lastReviewed')
+  })
+
   it('does not add reviewedBy to non-health articles', () => {
     const n = article(generatePostSchema({ ...subPost(), reviewedBy: reviewer, reviewedAt: '2026-11-01T00:00:00.000Z' }, site))
     expect(n).not.toHaveProperty('reviewedBy')

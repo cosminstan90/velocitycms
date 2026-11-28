@@ -1,0 +1,30 @@
+{
+ "slug": "pisica-europeana",
+ "edits": [
+  {
+   "old": "Sursa folosită nu indică greutatea, deci nu o cifrez.",
+   "new": "Profilul de rasă <a href=\"https://fifeweb.org/wp-content/uploads/2026/05/Breed-Profile-EUR.pdf\">FIFe</a> o descrie ca robustă, de talie medie spre mare, dar nu fixează o greutate.",
+   "where": "contentHtml"
+  },
+  {
+   "old": "Sursa folosită nu indică o speranță de viață. Nu am găsit un studiu de longevitate dedicat rasei, deci nu cifrez un interval.",
+   "new": "Pentru rasă nu este publicată o speranță de viață oficială. Ca reper, speranța de viață la naștere a pisicilor din Marea Britanie este în medie de 11,74 ani (<a href=\"https://doi.org/10.1177/1098612X241234556\">Teng et al., 2024, VetCompass</a>).",
+   "where": "contentHtml"
+  }
+ ],
+ "fieldEdits": [],
+ "fieldSet": [],
+ "sources": [
+  {
+   "url": "https://fifeweb.org/wp-content/uploads/2026/05/Breed-Profile-EUR.pdf",
+   "title": "FIFe – Breed Profile EUR (European Shorthair)",
+   "used_for": "„medium to large, well-muscled, robust”; fără greutate sau longevitate"
+  },
+  {
+   "url": "https://doi.org/10.1177/1098612X241234556",
+   "title": "Teng KT, Brodbelt DC, Church DB, O'Neill DG. Life tables of annual life expectancy and risk factors for mortality in cats in the UK. J Feline Med Surg 2024;26(5) (VetCompass), Table 6 (text complet: PMC11156239)",
+   "used_for": "11,74 ani speranța de viață la naștere, toate pisicile UK (reper general, nu cifră de rasă)"
+  }
+ ],
+ "notes": "Nu există cifre de greutate sau longevitate în profilul FIFe, iar GCCF, CFA și VCA nu au pagină pentru rasă (VCA: 404). Site-urile comerciale (Hill's, Catster etc.) nu au fost folosite. Câmpurile greutate/speranta_viata rămân „Nesursată”."
+}

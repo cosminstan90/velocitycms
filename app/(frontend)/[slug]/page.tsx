@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { ogImages } from '@/lib/default-og'
-import { parsePageParam } from '@/lib/pagination'
+import { parsePageParam, isPageOutOfRange } from '@/lib/pagination'
 import { CategoryDispatcher } from '@/components/frontend/TemplateDispatcher'
 import StaticPageTemplate from '@/components/frontend/shared/StaticPageTemplate'
 import { generateCategorySchema, generatePageSchema } from '@/lib/seo/schema-generator'
@@ -9,14 +9,17 @@ import { notFound } from 'next/navigation'
 import { CARD_META_KEYS } from '@/lib/fields'
 import { withContentMeta } from '@/lib/category-content'
 import { categoryRobots } from '@/lib/category-visibility-data'
+import { TEAM_PAGE_SLUG, buildTeamPersonNodes, appendToGraph } from '@/lib/team'
+import { getTeamMembers } from '@/lib/team-data'
+import TeamSection from '@/components/frontend/templates/divet/TeamSection'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 const POSTS_PER_PAGE = 12
 
 type Props = {
-  params: Promise<{ slug: string }>
-  searchParams: Promise<{ page?: string }>
+  params: Promise<{ slug: string ; page?: string }>
 }
 
 export async function generateStaticParams() {
@@ -84,9 +87,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: 'Pagină negăsită' }
 }
 
-export default async function SlugPage({ params, searchParams }: Props) {
-  const { slug } = await params
-  const { page: pageParam } = await searchParams
+export default async function SlugPage({ params }: Props) {
+  // `page` exista doar pe ruta interna /vcms-paginare/[page]/... (rescriere ?page=N din proxy.ts);
+  // pe URL-ul canonic lipseste, deci pagina 1 ramane statica (ISR).
+  const { slug, page: pageParam } = await params
   const currentPage = parsePageParam(pageParam)
   const skip = (currentPage - 1) * POSTS_PER_PAGE
 
@@ -157,6 +161,8 @@ export default async function SlugPage({ params, searchParams }: Props) {
     })
 
     const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE)
+    // Pagina peste ultima: 404, nu o intrare ISR noua pe fiecare numar de pagina (pagina 1 e mereu valida).
+    if (isPageOutOfRange(currentPage, totalPages)) notFound()
 
     const metaCat = withContentMeta(category, slug)
     const schemaCategory = {
@@ -195,6 +201,8 @@ export default async function SlugPage({ params, searchParams }: Props) {
   })
 
   if (page) {
+    // Pagina statica nu are paginare: ?page=N (N >= 2) da 404.
+    if (currentPage > 1) notFound()
     const site = await prisma.site.findUnique({ where: { id: page.siteId } })
     const seo = await prisma.seoSettings.findFirst({ where: { siteId: page.siteId } })
     const siteData = {
@@ -213,7 +221,12 @@ export default async function SlugPage({ params, searchParams }: Props) {
       updatedAt: page.updatedAt,
       canonicalUrl: page.canonicalUrl ?? null,
     }
-    const schema = generatePageSchema(schemaPage, siteData)
+    // /echipa: membrii echipei (utilizatori reali cu profil public) randati din cod sub textul paginii, cu Person in JSON-LD.
+    const team = slug === TEAM_PAGE_SLUG && site?.template === 'divet' ? await getTeamMembers(page.siteId) : []
+    const schema = appendToGraph(
+      generatePageSchema(schemaPage, siteData),
+      buildTeamPersonNodes(team, siteData.siteUrl, siteData.siteName)
+    )
 
     return (
       <>
@@ -225,7 +238,9 @@ export default async function SlugPage({ params, searchParams }: Props) {
           template={site?.template ?? 'default'}
           page={{ title: page.title, contentHtml: page.contentHtml }}
           site={{ siteName: siteData.siteName, siteUrl: siteData.siteUrl }}
-        />
+        >
+          {team.length > 0 ? <TeamSection members={team} siteUrl={siteData.siteUrl} /> : null}
+        </StaticPageTemplate>
       </>
     )
   }

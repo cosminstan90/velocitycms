@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { getTheme } from './theme'
 import DivetPageTemplate from '../templates/divet/PageTemplate'
 
@@ -9,10 +10,12 @@ export interface StaticPageProps {
     contentHtml: string
   }
   site: { siteName: string; siteUrl: string }
+  /** Bloc randat din cod dupa continutul paginii (ex. membrii echipei pe /echipa). */
+  children?: ReactNode
 }
 
-export default function StaticPageTemplate({ template, page, site }: StaticPageProps) {
-  if (template === 'divet') return <DivetPageTemplate page={page} site={site} />
+export default function StaticPageTemplate({ template, page, site, children }: StaticPageProps) {
+  if (template === 'divet') return <DivetPageTemplate page={page} site={site}>{children}</DivetPageTemplate>
 
   const t = getTheme(template)
 
@@ -52,6 +55,7 @@ export default function StaticPageTemplate({ template, page, site }: StaticPageP
           <h1>{page.title}</h1>
           <div dangerouslySetInnerHTML={{ __html: page.contentHtml }} />
         </article>
+        {children}
       </main>
     </div>
   )

@@ -110,8 +110,9 @@ export async function getSiteIdFromDomain(domain: string): Promise<string | null
       select: { id: true },
     })
     if (site) {
-      // Cache for 1 hour to align with requirement
-      await redis.set(siteKey(host), site.id, 'EX', 3600)
+      // Cache for 1 hour to align with requirement. Redis indisponibil nu trebuie sa ascunda site-ul
+      // (altfel proxy.ts rescrie fiecare pagina la /404).
+      await redis.set(siteKey(host), site.id, 'EX', 3600).catch(() => {})
       return site.id
     }
   } catch {

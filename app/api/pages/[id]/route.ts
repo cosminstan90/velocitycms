@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidatePages } from '@/lib/revalidate-content'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { hasSiteAccess } from '@/lib/site-access'
@@ -74,12 +74,8 @@ export async function PUT(req: NextRequest, { params }: Params) {
     include: { author: { select: { id: true, name: true, email: true } } },
   })
 
-  try {
-    revalidateTag(`page-${id}`, { expire: 0 })
-    revalidatePath('/', 'page')
-    revalidatePath(`/${updated.slug}`, 'page')
-  } catch {
-    // ignore in dev
+  if (page.status === 'PUBLISHED' || updated.status === 'PUBLISHED') {
+    revalidatePages([page.slug, updated.slug])
   }
 
   return NextResponse.json({ page: updated })

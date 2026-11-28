@@ -1,0 +1,19 @@
+{
+  "slug": "pisica-sacra-a-birmaniei",
+  "edits": [
+    {
+      "old": "Sursele consultate nu dau cerințe alimentare speciale pentru rasă. ",
+      "new": "",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Sursele nu sunt de acord asupra riscului, deci screeningul cardiac al părinților rămâne util.",
+      "new": "Riscul real pentru rasă nu este clar stabilit, deci screeningul cardiac al părinților rămâne util.",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [],
+  "notes": "Nicio cifră nouă necesară: greutatea și 12–16 ani (GCCF) erau deja sursate. Prima frază s-a eliminat; paragraful începe acum cu „CFA descrie pisicile ca nepretențioase la mâncare.”"
+}

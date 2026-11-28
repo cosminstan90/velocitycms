@@ -1,0 +1,47 @@
+{
+ "slug": "russian-blue",
+ "edits": [
+  {
+   "old": "Sursa folosită nu indică o speranță de viață. Nu am găsit un studiu de longevitate dedicat rasei, deci nu cifrez un interval.",
+   "new": "GCCF indică o durată de viață de 12–15 ani. Datele veterinare din Marea Britanie dau o speranță de viață la naștere de 9,65 ani pentru Russian Blue și pisicile rusești nespecificate, pe baza a 19 decese (<a href=\"https://doi.org/10.1177/1098612X241234556\">Teng et al., 2024, VetCompass</a>).",
+   "where": "contentHtml"
+  },
+  {
+   "old": "Sursa folosită nu conține informații despre sănătatea rasei. Nu dau cifre de prevalență.",
+   "new": "GCCF o descrie ca pe o rasă foarte sănătoasă, fără probleme genetice majore raportate (<a href=\"https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/russian/\">GCCF</a>).",
+   "where": "contentHtml"
+  }
+ ],
+ "fieldEdits": [
+  {
+   "field": "tldr",
+   "old": "Nu am găsit date de longevitate dedicate rasei.",
+   "new": "Trăiește de regulă 12–15 ani, după GCCF."
+  }
+ ],
+ "fieldSet": [
+  {
+   "field": "speranta_viata",
+   "value": "12–15 ani (GCCF)",
+   "source": "GCCF (orchestrator: range instead of small-sample UK figure)"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/russian/",
+   "title": "GCCF – Russian (breed profile)",
+   "used_for": "durată de viață 12–15 ani; „generally a very healthy breed and no major genetic problems have been reported”"
+  },
+  {
+   "url": "https://doi.org/10.1177/1098612X241234556",
+   "title": "Teng KT, Brodbelt DC, Church DB, O'Neill DG. Life tables of annual life expectancy and risk factors for mortality in cats in the UK. J Feline Med Surg 2024;26(5) (VetCompass), Table 6 (text complet: PMC11156239)",
+   "used_for": "speranța de viață la naștere pe rase"
+  },
+  {
+   "url": "https://vcahospitals.com/know-your-pet/cat-breeds/russian-blue",
+   "title": "VCA – Russian Blue",
+   "used_for": "confirmare 12–15 ani"
+  }
+ ],
+ "notes": "Grupul din Teng et al. 2024 este „Russian cats” (Russian Blue + Russian nespecificat), 19 decese. Pentru câmp am urmat convenția „studiu UK”; dacă editorul preferă intervalul de rasă: 12–15 ani (GCCF/VCA)."
+}

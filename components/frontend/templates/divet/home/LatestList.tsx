@@ -29,7 +29,7 @@ export default function LatestList({ posts }: { posts: HomePost[] }) {
             <li key={p.href} className="border-b border-dv-border">
               <Link href={p.href} className={`group flex items-center gap-4 py-3 ${focusRing}`}>
                 <div className="relative size-[56px] shrink-0 overflow-hidden rounded-lg bg-dv-sunken">
-                  {p.image ? <Image src={p.image.url} alt="" fill sizes="56px" className="object-cover" /> : null}
+                  {p.image ? <Image src={p.image.url} alt={p.image.alt} fill sizes="56px" className="object-cover" /> : null}
                 </div>
                 <div className="min-w-0 flex-1">
                   <span className="block truncate font-dv-display text-[16px] font-semibold text-dv-ink group-hover:text-dv-accent">{p.shortName}</span>

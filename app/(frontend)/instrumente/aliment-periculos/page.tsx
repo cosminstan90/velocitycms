@@ -3,7 +3,8 @@ import ToolPage from '@/components/frontend/templates/divet/ToolPage'
 import FoodCheck from '@/components/tools/FoodCheck'
 import { getToolsSite, publishedSlugs } from '@/lib/tools/site'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 const PATH = '/instrumente/aliment-periculos'
 const TITLE = 'E periculos pentru câine sau pisică?'

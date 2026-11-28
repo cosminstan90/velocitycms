@@ -1,0 +1,20 @@
+{
+  "slug": "buburuza",
+  "edits": [
+    {
+      "old": "Sursa nu indică o cifră zilnică sau pe viață pentru câte afide mănâncă, deci nu cifrez.",
+      "new": "O larvă mănâncă circa 500 de afide, iar adultul până la 4.500, adică aproximativ 5.000 de afide într-o viață (<a href=\"https://gwct.org.uk/wildlife/species-of-the-month/2018/seven-spot-ladybird/\">GWCT</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://gwct.org.uk/wildlife/species-of-the-month/2018/seven-spot-ladybird/",
+      "title": "Game & Wildlife Conservation Trust – Seven-spot ladybird (species of the month, 2018)",
+      "used_for": "afide consumate: ~500 larvă, până la 4.500 adult, ~5.000 pe viață"
+    }
+  ],
+  "notes": "ADW nu dă o cifră de consum. GWCT dă cifrele pe viață; o cifră zilnică (variază mult între surse de popularizare) nu a fost adăugată."
+}

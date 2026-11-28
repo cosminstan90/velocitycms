@@ -1,0 +1,20 @@
+{
+  "slug": "meduza",
+  "edits": [
+    {
+      "old": "Sursa folosită nu dă informații despre prădători sau despre utilizări umane, deci nu le detaliez.",
+      "new": "Meduza lună este mâncată de păsări din ordinul Charadriiformes, de alte meduze, de somonul keta, de peștele-lună și de țestoasa-lăută (<a href=\"https://animaldiversity.org/accounts/Aurelia_aurita/\">Animal Diversity Web</a>). Este studiată ca sursă de hrană și de medicamente. Înfloririle mari pot afecta pescuitul și pot bloca prizele de apă ale centralelor electrice și ale stațiilor de desalinizare (Animal Diversity Web).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://animaldiversity.org/accounts/Aurelia_aurita/",
+      "title": "Animal Diversity Web – Aurelia aurita",
+      "used_for": "prădători, utilizări și pagube economice"
+    }
+  ],
+  "notes": "Fără cifre noi; fraza de proces înlocuită cu date despre prădători și importanța economică din ADW. Intro-ul „Sursele despre specie” (link Wikipedia) nu e prins de regex și a rămas neatins."
+}

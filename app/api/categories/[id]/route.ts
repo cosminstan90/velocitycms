@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidateCategories } from '@/lib/revalidate-content'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { hasSiteAccess } from '@/lib/site-access'
 import { slugify } from '@/lib/slugify'
-import { NAVIGATION_TAG } from '@/lib/navigation'
 import { isReservedRootSlug } from '@/lib/listings'
 
 type Params = { params: Promise<{ id: string }> }
@@ -56,20 +55,14 @@ export async function PUT(req: NextRequest, { params }: Params) {
     },
   })
 
-  try {
-    revalidateTag(`category-${id}`, { expire: 0 })
-    revalidateTag(NAVIGATION_TAG, { expire: 0 })
-    revalidatePath('/', 'page')
-    revalidatePath(`/${updated.slug}`, 'page')
-    if (updated.parentId) {
-      const parent = await prisma.category.findUnique({ where: { id: updated.parentId } })
-      if (parent) {
-        revalidatePath(`/${parent.slug}/${updated.slug}`, 'page')
-      }
-    }
-  } catch {
-    // ignore in dev
-  }
+  // Meniul si numaratorile apar pe toate paginile; se invalideaza si drumul vechi (slug/parinte schimbat).
+  const parentSlugOf = async (pid: string | null) =>
+    pid ? ((await prisma.category.findUnique({ where: { id: pid }, select: { slug: true } }))?.slug ?? null) : null
+  const [oldParentSlug, newParentSlug] = await Promise.all([parentSlugOf(category.parentId), parentSlugOf(updated.parentId)])
+  revalidateCategories([
+    { slug: category.slug, parent: oldParentSlug ? { slug: oldParentSlug } : null },
+    { slug: updated.slug, parent: newParentSlug ? { slug: newParentSlug } : null },
+  ])
 
   return NextResponse.json({ category: updated })
 }
@@ -101,11 +94,7 @@ export async function DELETE(req: NextRequest, { params }: Params) {
 
   await prisma.category.delete({ where: { id } })
 
-  try {
-    revalidateTag(NAVIGATION_TAG, { expire: 0 })
-  } catch {
-    // ignore in dev
-  }
+  revalidateCategories([])
 
   return NextResponse.json({ success: true })
 }

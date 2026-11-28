@@ -2,7 +2,8 @@ import { prisma } from '@/lib/prisma'
 import { getNavigation } from '@/lib/navigation'
 import { HOME_INTRO } from '@/lib/home-content'
 
-export const dynamic = 'force-dynamic'
+// Static (ISR): regenerated hourly and on demand when content is published (lib/revalidate-content.ts).
+export const revalidate = 3600
 
 /** /llms.txt: rezumat pentru motoare AI (llmstxt.org): ce este site-ul si hartile principale. Generat din baza de date. */
 export async function GET() {

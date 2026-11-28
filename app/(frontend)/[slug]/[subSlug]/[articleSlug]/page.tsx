@@ -20,7 +20,8 @@ import { HEALTH_KEYS } from '@/lib/health'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-export const dynamic = 'force-dynamic'
+// ISR: HTML static, regenerat la 24 h si la cerere (lib/revalidate-content.ts) la publicare/editare.
+export const revalidate = 86400
 
 type Props = {
   params: Promise<{ slug: string; subSlug: string; articleSlug: string }>

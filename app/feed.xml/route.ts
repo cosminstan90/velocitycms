@@ -7,7 +7,8 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { buildCanonicalUrl } from '@/lib/seo/canonical-builder'
 
-export const dynamic = 'force-dynamic'
+// Static (ISR): regenerated hourly and on demand when content is published (lib/revalidate-content.ts).
+export const revalidate = 3600
 
 function esc(s: string): string {
   return s

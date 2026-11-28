@@ -1,0 +1,40 @@
+{
+  "slug": "american-staffordshire-terrier",
+  "edits": [
+    {
+      "old": "Datele exacte ale istoricului rasei diferă între surse. De aceea nu le reproduc aici.",
+      "new": "American Kennel Club a recunoscut rasa în 1936, sub numele Staffordshire Terrier. În 1972, când a recunoscut și Staffordshire Bull Terrierul, AKC a adăugat cuvântul „American” în numele rasei (<a href=\"https://www.akc.org/expert-advice/dog-breeds/american-staffordshire-terrier-history-amstaff/\">AKC</a>).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Nu am găsit o sursă autoritară care să dea un număr exact de ore, deci adaptează efortul la vârstă și condiție.",
+      "new": "Durata și intensitatea efortului se adaptează vârstei și condiției fizice a câinelui.",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Nu am găsit un studiu de longevitate dedicat rasei, deci tratează intervalul ca orientativ.",
+      "new": "Un studiu britanic pe 584.734 de câini a estimat pentru rasă o durată mediană de viață de 12,5 ani, pe un eșantion mic, de 236 de exemplare (<a href=\"https://www.nature.com/articles/s41598-023-50458-w\">McMillan et al., 2024</a>).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Nu am găsit cifre de prevalență din surse autoritare, deci nu le citez. ",
+      "new": "",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://www.nature.com/articles/s41598-023-50458-w",
+      "title": "McMillan KM et al. (2024) Longevity of companion dog breeds: those at risk from early death. Scientific Reports 14:531 – Supplementary Table 3 (median survival per breed)",
+      "used_for": "mediana de viață 12,5 ani (IC 95% 11,4–13,1; 142 vii + 94 decedați)"
+    },
+    {
+      "url": "https://www.akc.org/expert-advice/dog-breeds/american-staffordshire-terrier-history-amstaff/",
+      "title": "AKC – American Staffordshire Terrier history",
+      "used_for": "recunoaștere AKC 1936 ca Staffordshire Terrier; „American” adăugat în 1972"
+    }
+  ],
+  "notes": "Ore de mișcare: nicio sursă autoritară (AKC, FCI 286) nu dă o cifră; propoziție editorială fără număr. Prevalențe (displazie, alergii, ataxie etc.): fără studii pe populație pentru rasă (datele OFA sunt registre voluntare, nereprezentative); propoziția a fost eliminată. Câmpul speranta_viata „12–16 ani (orientativ)” nu contrazice mediana de 12,5 ani; nemodificat. Fraza „Datele exacte ale istoricului rasei diferă între surse. De aceea nu le reproduc aici.” nu era prinsă de regex, dar era la persoana I; înlocuită cu datele AKC."
+}

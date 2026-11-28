@@ -1,0 +1,25 @@
+{
+  "slug": "lupul-cenusiu",
+  "edits": [
+    {
+      "old": "Nu am găsit estimări recente de populație pentru lup în România în sursele verificate. Date oficiale actuale se găsesc în rapoartele Ministerului Mediului.",
+      "new": "<a href=\"https://mmediu.ro/app/webroot/uploads/files/2018-04-17_Anexa%20Plan%20National%20de%20Actiune%20pentru%20lup_Canis%20lupus.pdf\">Planul național de acțiune pentru lup</a> (Ministerul Mediului, 2018) citează două estimări: 3.560–3.970 de lupi în raportarea din 2013 către Comisia Europeană și circa 2.840 în studiul ministerului pentru 2016. Cifrele provin din numărarea urmelor pe zăpadă de către gestionarii fondurilor de vânătoare. Un studiu al Comisiei Europene din decembrie 2023 dă pentru România 2.500–3.000 de lupi (<a href=\"https://www.g4media.ro/exclusiv-cum-justifica-ministerul-mediului-pozitia-romaniei-in-favoarea-reducerii-statutului-de-protectie-a-lupului-in-ue-vot-la-limita-sustinut-de-55-din-statele-membre-ue.html\">G4Media</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://mmediu.ro/app/webroot/uploads/files/2018-04-17_Anexa%20Plan%20National%20de%20Actiune%20pentru%20lup_Canis%20lupus.pdf",
+      "title": "Anexa – Planul Național de Acțiune pentru lup (Canis lupus), Ministerul Mediului, 2018",
+      "used_for": "3.560–3.970 lupi (raport art. 17, 2013); ~2.840 lupi (studiul MM pentru 2016); metodă: urme pe zăpadă"
+    },
+    {
+      "url": "https://www.g4media.ro/exclusiv-cum-justifica-ministerul-mediului-pozitia-romaniei-in-favoarea-reducerii-statutului-de-protectie-a-lupului-in-ue-vot-la-limita-sustinut-de-55-din-statele-membre-ue.html",
+      "title": "G4Media, 10 oct. 2024 – poziția Ministerului Mediului privind statutul lupului",
+      "used_for": "2.500–3.000 lupi în România (studiul CE, dec. 2023)"
+    }
+  ],
+  "notes": "Raportul CE din dec. 2023 (Blanco & Sundseth) nu s-a putut deschide direct (timeout); cifra 2.500–3.000 e citată prin G4Media, care o atribuie studiului CE. Dacă se preferă doar sursa oficială deschisă, se poate elimina ultima propoziție."
+}

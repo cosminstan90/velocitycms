@@ -1,0 +1,20 @@
+{
+  "slug": "mistretul",
+  "edits": [
+    {
+      "old": "Sursa folosită nu dă cifre recente pentru creștere.",
+      "new": "În România, un studiu din 2016 (<a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4945946/\">Scientific Reports</a>) indica circa 62.000 de mistreți, de patru ori mai mulți decât în perioada 1955–1975.",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4945946/",
+      "title": "Manunza et al. 2016, Romanian wild boars and Mangalitza pigs have a European ancestry…, Scientific Reports 6:29913",
+      "used_for": "~62.000 mistreți în România; populație de 4 ori mai mică în 1955–75"
+    }
+  ],
+  "notes": "Nu am găsit o cifră națională oficială mai nouă (pesta porcină africană a redus local efectivele după 2018, dar sursele găsite sunt doar județene)."
+}

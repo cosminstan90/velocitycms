@@ -1,5 +1,6 @@
 import { unstable_cache } from 'next/cache'
 import { prisma } from '@/lib/prisma'
+import { pickAlt } from '@/lib/article-images'
 import { buildPostPath } from '@/lib/seo/canonical-builder'
 import { NAVIGATION_TAG, POSTS_TAG } from '@/lib/navigation'
 
@@ -179,7 +180,7 @@ async function fetchHomeData(siteId: string, siteUrl: string): Promise<HomeData>
 
   const mediaIds = posts.map((p) => p.featuredImageId).filter((id): id is string => !!id)
   const media = mediaIds.length
-    ? await prisma.media.findMany({ where: { id: { in: mediaIds } }, select: { id: true, url: true, altText: true } })
+    ? await prisma.media.findMany({ where: { id: { in: mediaIds } }, select: { id: true, url: true, altText: true, caption: true } })
     : []
   const mediaById = new Map(media.map((m) => [m.id, m]))
 
@@ -192,7 +193,7 @@ async function fetchHomeData(siteId: string, siteUrl: string): Promise<HomeData>
       slug: p.slug,
       publishedAt: p.publishedAt,
       updatedAt: p.updatedAt,
-      image: m ? { url: resolveUrl(m.url, siteUrl), alt: m.altText ?? p.title } : null,
+      image: m ? { url: resolveUrl(m.url, siteUrl), alt: pickAlt(m.altText, m.caption, p.title) } : null,
       category: p.category,
       tldr: val('tldr'),
       meta: meta || null,
@@ -205,7 +206,7 @@ async function fetchHomeData(siteId: string, siteUrl: string): Promise<HomeData>
 /** Datele homepage-ului, cu cache; se invalideaza la publicare si la schimbarea categoriilor. */
 export function getHomeData(siteId: string, siteUrl: string): Promise<HomeData> {
   return unstable_cache(() => fetchHomeData(siteId, siteUrl), ['divet-home', siteId, siteUrl], {
-    revalidate: 900,
+    revalidate: 86400, // = ISR-ul paginilor; invalidat la cerere prin taguri (revalidateNavigation)
     tags: [NAVIGATION_TAG, POSTS_TAG],
   })()
 }

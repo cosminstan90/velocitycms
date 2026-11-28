@@ -1,0 +1,30 @@
+{
+  "slug": "fluturele-monarh",
+  "edits": [
+    {
+      "old": "Sursa folosită nu indică durata de viață a generației migratoare.",
+      "new": "Adulții generației care migrează și iernează trăiesc opt-nouă luni (<a href=\"https://monarchwatch.org/migration/\">Monarch Watch</a>).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Sursa notează că nu există diferențe genetice între populațiile vestică și estică.",
+      "new": "Un studiu genomic publicat în 2020 în Molecular Ecology nu a găsit diferențe genetice între populațiile vestică și estică (<a href=\"https://www.sciencedaily.com/releases/2020/07/200729124418.htm\">ScienceDaily</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://monarchwatch.org/migration/",
+      "title": "Monarch Watch – Migration",
+      "used_for": "8–9 luni durata de viață a adulților care iernează; 3–5 săptămâni vara"
+    },
+    {
+      "url": "https://www.sciencedaily.com/releases/2020/07/200729124418.htm",
+      "title": "ScienceDaily (2020) – studiul Talla et al., Molecular Ecology",
+      "used_for": "lipsa diferențelor genetice est–vest"
+    }
+  ],
+  "notes": "A doua frază („Sursa notează…”) nu e prinsă de regex, dar era frază de proces; atribuită acum studiului din 2020."
+}

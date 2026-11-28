@@ -1,0 +1,19 @@
+{
+  "slug": "yorkshire-terrier",
+  "edits": [
+    {
+      "old": "Sursele consultate nu dau rații specifice rasei.",
+      "new": "Nu există o rație fixă pentru rasă.",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Sursa recomandă consult veterinar în orice caz.",
+      "new": "AKC recomandă consult veterinar în orice caz.",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [],
+  "notes": "Fără cifre noi: rația depinde de câinele individual. „Sursa” din a doua frază se referă la AKC, citat în propoziția anterioară; doar a fost numită sursa."
+}

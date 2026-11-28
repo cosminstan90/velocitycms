@@ -1,12 +1,15 @@
-import { useId } from 'react'
+import { useId, type ReactNode } from 'react'
 import type { FieldItem } from '@/lib/fields'
 
 export default function SpecGrid({
   items,
   heading = 'Caracteristicile rasei',
+  extras,
 }: {
   items: FieldItem[]
   heading?: string
+  /** Continut suplimentar sub valoarea unui camp, dupa cheie (ex. linkul spre calculatorul de varsta). */
+  extras?: Partial<Record<string, ReactNode>>
 }) {
   const id = useId()
   if (items.length === 0) return null
@@ -29,6 +32,7 @@ export default function SpecGrid({
             >
               {item.value}
             </dd>
+            {extras?.[item.key] ? <dd className="m-0 mt-2 text-dv-meta">{extras[item.key]}</dd> : null}
           </div>
         ))}
       </dl>

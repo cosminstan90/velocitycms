@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { FieldItem } from '@/lib/fields'
 import { urgencyLevel, type HealthLink, type UrgencyLevel } from '@/lib/health'
+import { reviewInfo, type Reviewer } from '@/lib/review'
 
 const URGENCY_STYLE: Record<UrgencyLevel, { box: string; label: string; icon: string }> = {
   low: { box: 'border-dv-border bg-dv-accent-soft text-dv-ink', label: 'text-dv-accent', icon: '●' },
@@ -45,35 +46,38 @@ export function HealthFacts({ items }: { items: FieldItem[] }) {
   )
 }
 
-/** Caseta „Revizuit medical de ...": apare doar cand un recenzent real si data revizuirii sunt setate pe articol. */
+/**
+ * Linia „Revizuit de: [nume], medic veterinar": apare doar cand articolul are un recenzent real si data revizuirii
+ * (lib/review.ts); altfel nu se randeaza nimic.
+ */
 export function ReviewedBy({
   reviewer,
   reviewedAt,
 }: {
-  reviewer: { name: string | null; slug: string | null; title: string | null; credentials: string | null } | null
+  reviewer: Reviewer | null
   reviewedAt: Date | string | null
 }) {
-  if (!reviewer?.name || !reviewedAt) return null
-  const date = new Date(reviewedAt)
-  const label = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }).format(date)
+  const info = reviewInfo(reviewer, reviewedAt)
+  if (!info) return null
+  const label = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }).format(info.reviewedAt)
   return (
     <aside aria-label="Revizuire medicală" className="rounded-[10px] border border-dv-border bg-dv-accent-soft px-[22px] py-4 text-dv-body text-dv-ink">
       <p className="m-0">
-        <strong>Revizuit medical de{' '}</strong>
-        {reviewer.slug ? (
-          <Link href={`/autor/${reviewer.slug}`} className="font-semibold text-dv-accent hover:underline">
-            {reviewer.name}
+        <strong>Revizuit de:</strong>{' '}
+        {info.profilePath ? (
+          <Link href={info.profilePath} className="font-semibold text-dv-accent hover:underline">
+            {info.name}
           </Link>
         ) : (
-          <strong>{reviewer.name}</strong>
+          <strong>{info.name}</strong>
         )}
-        {reviewer.title ? <span className="text-dv-ink-muted">, {reviewer.title}</span> : null}
+        <span className="text-dv-ink-muted">, {info.role}</span>
         <span className="text-dv-ink-muted">
           {' '}
-          · <time dateTime={date.toISOString()}>{label}</time>
+          · <time dateTime={info.reviewedAt.toISOString()}>{label}</time>
         </span>
       </p>
-      {reviewer.credentials ? <p className="mt-1 mb-0 text-dv-meta text-dv-ink-muted">{reviewer.credentials}</p> : null}
+      {info.credentials ? <p className="mt-1 mb-0 text-dv-meta text-dv-ink-muted">{info.credentials}</p> : null}
     </aside>
   )
 }

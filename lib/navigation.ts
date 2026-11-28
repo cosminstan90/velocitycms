@@ -39,7 +39,7 @@ export function getNavigation(siteId: string): Promise<NavGroup[]> {
       return buildNavTree(categories.map((c) => ({ ...c, postCount: countById.get(c.id) ?? 0 })))
     },
     ['divet-nav', siteId],
-    { revalidate: 1800, tags: [NAVIGATION_TAG] },
+    { revalidate: 86400, tags: [NAVIGATION_TAG] }, // nu coboara ISR-ul paginilor sub 24 h; invalidat prin tag
   )()
 }
 
@@ -77,7 +77,7 @@ export function getRecentPostsByGroup(siteId: string, groupIds: string[]): Promi
   return unstable_cache(
     () => fetchRecentPostsByGroup(siteId, groupIds),
     ['divet-nav-recent', siteId, ...groupIds],
-    { revalidate: 1800, tags: [NAVIGATION_TAG, POSTS_TAG] },
+    { revalidate: 86400, tags: [NAVIGATION_TAG, POSTS_TAG] }, // idem
   )()
 }
 

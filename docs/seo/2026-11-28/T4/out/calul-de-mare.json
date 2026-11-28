@@ -1,0 +1,36 @@
+{
+  "slug": "calul-de-mare",
+  "edits": [
+    {
+      "old": "Sursa folosită nu indică un statut IUCN global.",
+      "new": "Lista Roșie IUCN evaluează fiecare specie separat. La ultima evaluare globală, din 2016, cel puțin o treime din cele 42 de specii recunoscute atunci erau amenințate: două periclitate și 12 vulnerabile. Alte 17 specii aveau date insuficiente (<a href=\"https://projectseahorse.org/saving-seahorses/conservation-assessments/global/\">Project Seahorse</a>).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Sursa folosită nu indică durata de viață. Durata variază mult după specie, deci nu cifrez un interval.",
+      "new": "Caii de mare trăiesc între un an și circa cinci ani, în funcție de specie, iar speciile mici trăiesc mai puțin. Cea mai lungă viață cunoscută în sălbăticie este de șapte ani, la un exemplar de Hippocampus whitei din Port Stephens, Australia (<a href=\"https://projectseahorse.org/saving-seahorses/about-seahorses/survival/\">Project Seahorse</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [
+    {
+      "field": "speranta_viata",
+      "value": "1–5 ani, în funcție de specie",
+      "source": "https://projectseahorse.org/saving-seahorses/about-seahorses/survival/"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://projectseahorse.org/saving-seahorses/conservation-assessments/global/",
+      "title": "Project Seahorse – Global conservation assessments",
+      "used_for": "evaluarea IUCN 2016: 42 specii, 2 EN, 12 VU, 1 NT, 10 LC, 17 DD"
+    },
+    {
+      "url": "https://projectseahorse.org/saving-seahorses/about-seahorses/survival/",
+      "title": "Project Seahorse – Survival",
+      "used_for": "durata de viață 1–~5 ani; record 7 ani (H. whitei)"
+    }
+  ],
+  "notes": "fieldSet speranta_viata e câmp nou (articolul nu îl are) — opțional. Fraza „Sursa citată spune că se pescuiesc 70 de milioane…” rămâne (nu e prinsă de regex); sursa ei nu e numită în text — de revizuit separat."
+}

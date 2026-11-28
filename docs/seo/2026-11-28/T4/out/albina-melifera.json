@@ -1,0 +1,20 @@
+{
+  "slug": "albina-melifera",
+  "edits": [
+    {
+      "old": "Sursele consultate nu indică o categorie globală unică pentru albina melifera în Lista Roșie IUCN.",
+      "new": "Evaluările IUCN pentru albina meliferă privesc coloniile sălbatice din Europa, nu stupii apicultorilor (<a href=\"https://coloss.org/wp-content/uploads/Honey-Bee-Watch_press-release_IUCN-Red-List-for-Apis-mellifera_IMMEDIATE-1.pdf\">Honey Bee Watch</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://coloss.org/wp-content/uploads/Honey-Bee-Watch_press-release_IUCN-Red-List-for-Apis-mellifera_IMMEDIATE-1.pdf",
+      "title": "Honey Bee Watch – comunicat de presă, 11 oct. 2025 (găzduit de COLOSS)",
+      "used_for": "reevaluarea IUCN privește populațiile sălbatice din UE27 (EN); pan-european DD"
+    }
+  ],
+  "notes": "Nu am putut verifica pe iucnredlist.org (403) dacă există o evaluare globală; am evitat afirmația „nu există evaluare globală”. tldr („Nu are o evaluare IUCN globală simplă”) nu e frază de proces; lăsat."
+}

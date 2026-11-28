@@ -14,3 +14,11 @@ export function parsePageParam(raw: string | string[] | null | undefined): numbe
   if (n < 1) return 1
   return Math.min(n, MAX_PAGE)
 }
+
+/**
+ * True cand pagina ceruta depaseste ultima pagina a listarii: ruta raspunde 404 (notFound), ca paginile ISR
+ * sa nu umple cache-ul cu cate o intrare pe fiecare numar de pagina. Pagina 1 e mereu valida (listare goala).
+ */
+export function isPageOutOfRange(currentPage: number, totalPages: number): boolean {
+  return currentPage > Math.max(1, totalPages)
+}
