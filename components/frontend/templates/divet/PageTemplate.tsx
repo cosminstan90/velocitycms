@@ -5,6 +5,7 @@
  * statica sa nu para o iesire in alt layout.
  */
 
+import type { ReactNode } from 'react'
 import DivetLayout from './DivetLayout'
 import Breadcrumbs from './Breadcrumbs'
 import { DV_PROSE } from './prose'
@@ -12,9 +13,12 @@ import { DV_PROSE } from './prose'
 export default function DivetPageTemplate({
   page,
   site,
+  children,
 }: {
   page: { title: string; contentHtml: string }
   site: { siteName: string; siteUrl: string }
+  /** Bloc randat din cod sub continutul paginii (ex. membrii echipei pe /echipa). */
+  children?: ReactNode
 }) {
   return (
     <DivetLayout site={site}>
@@ -31,6 +35,7 @@ export default function DivetPageTemplate({
           </h1>
           <div className={`${DV_PROSE} mt-6`} dangerouslySetInnerHTML={{ __html: page.contentHtml }} />
         </article>
+        {children}
       </div>
     </DivetLayout>
   )

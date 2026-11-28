@@ -23,12 +23,34 @@ function absolute(siteUrl: string, value: string): string {
   return /^https?:\/\//i.test(value) ? value : `${siteUrl}${value.startsWith('/') ? '' : '/'}${value}`
 }
 
+/** Entitatea Person a unui autor/membru, cu @id-ul paginii /autor/[slug]. Campurile goale nu se emit. */
+export function buildPersonNode(author: AuthorSchemaInput, siteUrl: string, siteName: string): Record<string, unknown> {
+  const base = siteUrl.replace(/\/$/, '')
+  const url = `${base}/autor/${author.slug}`
+  const name = author.name ?? 'Autor'
+  const sameAs = author.website && /^https?:\/\//i.test(author.website) ? [author.website] : undefined
+
+  return {
+    '@type': 'Person',
+    '@id': `${url}/#person`,
+    name,
+    url,
+    ...(author.title && { jobTitle: author.title }),
+    ...(author.credentials && {
+      hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: author.credentials },
+    }),
+    ...(author.bio && { description: author.bio }),
+    ...(author.photo && { image: absolute(base, author.photo) }),
+    ...(sameAs && { sameAs }),
+    worksFor: { '@type': 'Organization', name: siteName, url: base },
+  }
+}
+
 /** ProfilePage cu entitatea Person, pentru pagina /autor/[slug]. */
 export function buildAuthorSchema(author: AuthorSchemaInput, siteUrl: string, siteName: string): Record<string, unknown> {
   const base = siteUrl.replace(/\/$/, '')
   const url = `${base}/autor/${author.slug}`
   const name = author.name ?? 'Autor'
-  const sameAs = author.website && /^https?:\/\//i.test(author.website) ? [author.website] : undefined
 
   return {
     '@context': 'https://schema.org',
@@ -38,19 +60,6 @@ export function buildAuthorSchema(author: AuthorSchemaInput, siteUrl: string, si
     name: `${name} | ${siteName}`,
     inLanguage: 'ro-RO',
     isPartOf: { '@id': `${base}/#website` },
-    mainEntity: {
-      '@type': 'Person',
-      '@id': `${url}/#person`,
-      name,
-      url,
-      ...(author.title && { jobTitle: author.title }),
-      ...(author.credentials && {
-        hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: author.credentials },
-      }),
-      ...(author.bio && { description: author.bio }),
-      ...(author.photo && { image: absolute(base, author.photo) }),
-      ...(sameAs && { sameAs }),
-      worksFor: { '@type': 'Organization', name: siteName, url: base },
-    },
+    mainEntity: buildPersonNode(author, siteUrl, siteName),
   }
 }
