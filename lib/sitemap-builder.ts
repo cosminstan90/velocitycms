@@ -3,7 +3,6 @@ import { buildCanonicalUrl, type CanonicalCategory } from '@/lib/seo/canonical-b
 import { categoryLastModified } from '@/lib/sitemap-categories'
 import { categoryTotals, isCategoryIndexable } from '@/lib/category-visibility'
 import { buildDirectoryPaths } from '@/lib/director'
-import { isTagIndexable } from '@/lib/seo/tag-index'
 import { latestDate } from '@/lib/content-date'
 import type { ListingType } from '@/lib/listings'
 
@@ -29,7 +28,6 @@ export type SitemapInput = {
   categories: Array<{ id: string; slug: string; parentId: string | null; parent: { slug: string } | null }>
   categoryStats: Array<{ categoryId: string | null; maxUpdatedAt: Date | null; count: number }>
   pages: Array<{ slug: string; updatedAt: Date }>
-  tags: Array<{ slug: string; postDates: Date[] }>
   authors: Array<{ slug: string | null; postDates: Date[] }>
   posts: Array<{ slug: string; canonicalUrl: string | null; updatedAt: Date; category: CanonicalCategory | null }>
   directory: {
@@ -85,11 +83,7 @@ export function buildSitemapEntries(input: SitemapInput): MetadataRoute.Sitemap 
     entries.push({ url: `${siteUrl}/${page.slug}`, lastModified: page.updatedAt })
   }
 
-  // Etichete: doar cele cu destule articole publicate (lib/seo/tag-index.ts)
-  for (const tag of input.tags) {
-    if (!isTagIndexable(tag.postDates.length)) continue
-    entries.push({ url: `${siteUrl}/eticheta/${tag.slug}`, ...lastMod(latestDate(tag.postDates)) })
-  }
+  // Etichetele (/eticheta/*) lipsesc intentionat: sunt noindex (lib/seo/tag-index.ts).
 
   for (const author of input.authors) {
     if (!author.slug) continue

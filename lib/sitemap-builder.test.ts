@@ -3,7 +3,6 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 vi.mock('@/lib/prisma', () => ({ prisma: {} }))
 
 import { buildSitemapEntries, STATIC_PAGES_LASTMOD, type SitemapInput } from './sitemap-builder'
-import { MIN_INDEXABLE_TAG_POSTS } from './seo/tag-index'
 
 const d = (s: string) => new Date(s)
 
@@ -20,9 +19,6 @@ const input = (): SitemapInput => ({
   ],
   categoryStats: [{ categoryId: 'c2', maxUpdatedAt: d('2026-11-26T08:00:00Z'), count: 50 }],
   pages: [{ slug: 'despre-noi', updatedAt: d('2026-10-01T12:00:00Z') }],
-  tags: [
-    { slug: 'rase-mici', postDates: Array.from({ length: MIN_INDEXABLE_TAG_POSTS }, (_, i) => d(`2026-11-0${i + 1}T00:00:00Z`)) },
-  ],
   authors: [{ slug: 'echipa-divet', postDates: [d('2026-11-01T00:00:00Z'), d('2026-11-27T00:00:00Z')] }],
   posts: [
     {
@@ -93,6 +89,11 @@ describe('buildSitemapEntries', () => {
     expect(m['https://divet.ro/autor/echipa-divet']).toEqual(d('2026-11-27T00:00:00Z'))
     expect(m['https://divet.ro/caini/rase/labrador']).toEqual(d('2026-11-26T08:00:00Z'))
     expect(m['https://divet.ro/director']).toEqual(d('2026-09-01T00:00:00Z'))
+  })
+
+  it('never lists /eticheta/ pages (they are noindex)', () => {
+    const entries = buildSitemapEntries(input())
+    expect(entries.some((e) => e.url.includes('/eticheta/'))).toBe(false)
   })
 
   it('omits /liste when no list is available, and lastmod when there is no published post', () => {

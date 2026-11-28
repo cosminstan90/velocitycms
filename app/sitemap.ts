@@ -46,17 +46,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     select: { slug: true, updatedAt: true },
   })
 
-  const tagRows = await prisma.tag.findMany({
-    where: { posts: { some: { post: { status: 'PUBLISHED', noIndex: false } } } },
-    select: {
-      slug: true,
-      posts: {
-        where: { post: { status: 'PUBLISHED', noIndex: false } },
-        select: { post: { select: { updatedAt: true } } },
-      },
-    },
-  })
-
   // Autori: doar cei cu cel putin un articol publicat
   const authors = await prisma.user.findMany({
     where: { slug: { not: null }, posts: { some: { status: 'PUBLISHED', noIndex: false } } },
@@ -88,7 +77,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     categories,
     categoryStats: stats.map((s) => ({ categoryId: s.categoryId, maxUpdatedAt: s._max.updatedAt, count: s._count._all })),
     pages,
-    tags: tagRows.map((t) => ({ slug: t.slug, postDates: t.posts.map((p) => p.post.updatedAt) })),
     authors: authors.map((a) => ({ slug: a.slug, postDates: a.posts.map((p) => p.updatedAt) })),
     posts,
     directory,

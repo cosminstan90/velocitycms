@@ -1,9 +1,5 @@
 /**
- * Etichetele cu putine articole sunt pagini subtiri (cateva zeci de cuvinte): le tinem
- * accesibile pentru vizitatori, dar le scoatem din index si din sitemap pana ajung la prag.
+ * Paginile /eticheta/* sunt subtiri (o lista de articole, putin text propriu) si unele perechi se suprapun:
+ * raman accesibile pentru vizitatori si transmit link-urile (follow), dar nu se indexeaza si nu apar in sitemap.
  */
-export const MIN_INDEXABLE_TAG_POSTS = 5
-
-export function isTagIndexable(publishedPostCount: number): boolean {
-  return publishedPostCount >= MIN_INDEXABLE_TAG_POSTS
-}
+export const TAG_PAGE_ROBOTS = { index: false, follow: true } as const
