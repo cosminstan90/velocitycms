@@ -1,0 +1,31 @@
+{
+ "slug": "pisica-siameza",
+ "edits": [
+  {
+   "old": "Greutatea nu este indicată în sursa folosită, deci nu o cifrez.",
+   "new": "Masculii cântăresc 4,5–6,8 kg (10–15 livre), iar femelele 3,6–5,4 kg (8–12 livre), după <a href=\"https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/siamese/\">GCCF</a>.",
+   "where": "contentHtml"
+  },
+  {
+   "old": "Nesursată",
+   "new": "3,6–6,8 kg",
+   "where": "contentHtml (celula Greutate a siamezei din tabelul comparativ; apariție unică)"
+  }
+ ],
+ "fieldEdits": [],
+ "fieldSet": [
+  {
+   "field": "greutate",
+   "value": "3,6–6,8 kg",
+   "source": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/siamese/"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/siamese/",
+   "title": "GCCF – Siamese (breed profile)",
+   "used_for": "greutate: masculi 10–15 lb, femele 8–12 lb"
+  }
+ ],
+ "notes": "Tabelul comparativ dă orientalei 2–6,5 kg; în articolul pisica-orientala am propus 3,6–6,4 kg (GCCF). Celula din acest tabel nu am atins-o. Câmpul speranta_viata (11,69 ani, studiu UK) e confirmat de Teng et al. 2024, Table 6."
+}

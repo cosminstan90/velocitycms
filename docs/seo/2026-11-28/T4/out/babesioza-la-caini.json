@@ -1,0 +1,20 @@
+{
+  "slug": "babesioza-la-caini",
+  "edits": [
+    {
+      "old": "Disponibilitatea lui în România nu este confirmată de sursele consultate, așa că întreabă medicul.",
+      "new": "Disponibilitatea vaccinului diferă de la o țară la alta, iar medicul veterinar decide dacă este indicat.",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://www.ema.europa.eu/ro/medicines/veterinary/EPAR/nobivac-piro",
+      "title": "EMA – Nobivac Piro (autorizație UE retrasă la cererea deținătorului)",
+      "used_for": "verificare: nu există sursă clară pentru disponibilitatea în România"
+    }
+  ],
+  "notes": "Nu s-a găsit o sursă românească sigură (ANSVSA) despre vaccinul anti-Babesia; autorizația centralizată UE pentru Nobivac Piro a fost retrasă. Formulare neutră, fără afirmație despre România."
+}

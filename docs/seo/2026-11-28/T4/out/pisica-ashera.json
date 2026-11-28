@@ -1,0 +1,20 @@
+{
+  "slug": "pisica-ashera",
+  "edits": [
+    {
+      "old": "Informația vine de la o parte interesată și nu am găsit un raport independent al testului.",
+      "new": "Asociația este însă o parte interesată. Potrivit istoricei felinologice Sarah Hartwell, probele de sânge ale părinților au fost recoltate sub supravegherea US Fish and Wildlife Service și trimise autorităților olandeze, iar analizele ADN au arătat că toți cei trei pui erau savannah F1, crescuți de un crescător din Pennsylvania (<a href=\"http://messybeast.com/asheras.htm\">messybeast.com</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "http://messybeast.com/asheras.htm",
+      "title": "Sarah Hartwell, The Murky Background of the Ashera and Allerca (messybeast.com)",
+      "used_for": "confiscarea de la Schiphol (17 ianuarie 2008); probe de la părinți sub supravegherea US Fish and Wildlife; laboratoarele criminalistice au confirmat că erau savannah F1 crescuți de Chris Shirk (iunie 2008)"
+    }
+  ],
+  "notes": "Nu am găsit raportul de laborator propriu-zis sau o relatare de agenție de presă. Sursa folosită e o compilație a unei istorice felinologice care citează presa (San Diego Union-Tribune, presa olandeză). Fraza următoare din articol („nu este dovedită definitiv”) a rămas neschimbată; editorul poate decide dacă o nuanțează."
+}

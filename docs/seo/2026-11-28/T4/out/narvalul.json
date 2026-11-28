@@ -1,0 +1,25 @@
+{
+  "slug": "narvalul",
+  "edits": [
+    {
+      "old": "Diferențele pot ține de metodele de măsurare, dar sursele consultate nu le explică.",
+      "new": "Diferențele pot ține de metodele de măsurare.",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Sursele consultate nu oferă date solide despre reproducerea speciei în sălbăticie.",
+      "new": "Femela naște un singur pui, vara (iulie–august), după o gestație de circa 13–16 luni. Puiul este alăptat cel puțin un an (<a href=\"https://www.fisheries.noaa.gov/species/narwhal\">NOAA Fisheries</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://www.fisheries.noaa.gov/species/narwhal",
+      "title": "NOAA Fisheries – Narwhal",
+      "used_for": "gestație 13–16 luni, un pui vara (iulie–august), alăptare cel puțin un an"
+    }
+  ],
+  "notes": "NOAA nu dă vârsta maturității sexuale sau intervalul între fătări; nu le-am cifrat. Câmpurile cu „(sursele diferă)” și metaDescription („ce spun sursele”) nu sunt fraze de proces la persoana I; lăsate."
+}

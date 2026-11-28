@@ -1,0 +1,14 @@
+{
+  "slug": "cainele-schioapata",
+  "edits": [
+    {
+      "old": "Tabelul rezumă ce spun sursele consultate.",
+      "new": "Tabelul de mai jos rezumă situațiile frecvente și pașii recomandați.",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [],
+  "notes": "Fără cifre noi. Paragraful de după tabel citează deja VCA Hospitals și Cornell; tabelul nu a fost atribuit unei surse anume, pentru că pragurile din el (15 minute, o oră) nu pot fi atribuite cu certitudine."
+}

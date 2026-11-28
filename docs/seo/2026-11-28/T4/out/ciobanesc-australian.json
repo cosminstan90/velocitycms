@@ -1,0 +1,20 @@
+{
+  "slug": "ciobanesc-australian",
+  "edits": [
+    {
+      "old": "Nu am găsit un studiu de longevitate dedicat rasei, deci cifra este orientativă.",
+      "new": "Un studiu britanic pe 584.734 de câini a estimat pentru rasă o durată mediană de viață de 13,7 ani, pe un eșantion de 286 de exemplare (<a href=\"https://www.nature.com/articles/s41598-023-50458-w\">McMillan et al., 2024</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://www.nature.com/articles/s41598-023-50458-w",
+      "title": "McMillan KM et al. (2024) Longevity of companion dog breeds: those at risk from early death. Scientific Reports 14:531 – Supplementary Table 3 (median survival per breed)",
+      "used_for": "mediana de viață 13,7 ani (Australian Shepherd, IC 95% 12,8–14,6; 224 vii + 62 decedați)"
+    }
+  ],
+  "notes": "Câmpul speranta_viata („Peste 10 ani”) nu contrazice cifra nouă; nemodificat."
+}

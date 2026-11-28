@@ -1,0 +1,20 @@
+{
+  "slug": "cerbul-carpatin",
+  "edits": [
+    {
+      "old": "Sursa folosită nu discută vânătoarea sau gestionarea în România, deci nu le detaliez.",
+      "new": "În România, cerbul comun este specie de interes cinegetic. Cotele de recoltă se aprobă prin ordin al ministrului de resort pentru fiecare sezon de vânătoare; de exemplu, <a href=\"https://legislatie.just.ro/Public/DetaliiDocument/237743\">Ordinul 1.400/2020</a> le-a stabilit pentru sezonul 2020–2021.",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://legislatie.just.ro/Public/DetaliiDocument/237743",
+      "title": "Ordinul MMAP nr. 1.400 din 13 iulie 2020 privind cotele de recoltă (legislatie.just.ro)",
+      "used_for": "cerbul comun inclus în cotele de recoltă (anexa 1), specii la care vânarea este permisă"
+    }
+  ],
+  "notes": "Nu am găsit o estimare națională recentă a efectivelor de cerb comun într-o sursă deschisă (anexele ordinului nu sunt reproduse pe pagină; articolele MDPI/Springer inaccesibile). Formulat fără cifră."
+}

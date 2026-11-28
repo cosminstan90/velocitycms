@@ -1,0 +1,14 @@
+{
+  "slug": "cainele-nu-mananca",
+  "edits": [
+    {
+      "old": "Sursele consultate nu stabilesc însă un număr de zile în care un adult poate refuza hrana fără consecințe.",
+      "new": "Nu există însă un număr sigur de zile în care un adult poate refuza hrana fără consecințe.",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [],
+  "notes": "Fără cifră nouă; propoziția următoare dă deja pragul Merck (o zi sau două)."
+}

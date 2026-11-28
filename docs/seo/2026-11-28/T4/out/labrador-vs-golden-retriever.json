@@ -1,0 +1,20 @@
+{
+  "slug": "labrador-vs-golden-retriever",
+  "edits": [
+    {
+      "old": "Sursele consultate nu compară direct cele două rase.",
+      "new": "Ca durată de viață, rasele sunt apropiate: un studiu britanic pe 584.734 de câini a găsit o mediană de 13,1 ani la Labrador și de 13,2 ani la Golden Retriever (<a href=\"https://www.nature.com/articles/s41598-023-50458-w\">McMillan et al., 2024</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://www.nature.com/articles/s41598-023-50458-w",
+      "title": "McMillan KM et al. (2024) Longevity of companion dog breeds: those at risk from early death. Scientific Reports 14:531 – Supplementary Table 3 (median survival per breed)",
+      "used_for": "mediana de viață Labrador 13,1 ani (n=59.583), Golden Retriever 13,2 ani (n=15.758)"
+    }
+  ],
+  "notes": "Atenție: în secțiunea despre standarde articolul spune „Ambele fișe indică o speranță de viață de 10–12 ani”; nu a fost atinsă (în afara scopului), dar medianele din McMillan 2024 sunt peste acest interval."
+}

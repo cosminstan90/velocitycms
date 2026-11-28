@@ -1,0 +1,31 @@
+{
+  "slug": "strugurii-si-stafidele-la-caini",
+  "edits": [
+    {
+      "old": "Afectarea rinichilor apare, după sursele consultate, în aproximativ 24–72 de ore de la ingestie.",
+      "new": "Insuficiența renală, cu urină puțină sau absentă, se instalează în 24–72 de ore de la ingestie (Merck Veterinary Manual).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [
+    {
+      "field": "tldr",
+      "old": "iar sursele spun că mecanismul exact nu este pe deplin elucidat",
+      "new": "iar mecanismul exact nu este cunoscut cu certitudine (VCA)"
+    }
+  ],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://www.merckvetmanual.com/toxicology/food-hazards/raisins-and-grapes",
+      "title": "Merck Veterinary Manual – Raisins and Grapes",
+      "used_for": "„Oliguric or anuric renal failure develops within 24–72 hours after exposure”"
+    },
+    {
+      "url": "https://vcahospitals.com/know-your-pet/grape-raisin-and-currant-poisoning-in-dogs",
+      "title": "VCA – Grape, Raisin and Currant Poisoning in Dogs",
+      "used_for": "„it is not known why these fruits are toxic” (acidul tartric doar propus)"
+    }
+  ],
+  "notes": "Intervalul 24–72 h este confirmat de Merck (secțiunea clinică; rezumatul Merck dă și 24–48 h)."
+}

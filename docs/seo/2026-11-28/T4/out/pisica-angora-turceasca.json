@@ -1,0 +1,87 @@
+{
+ "slug": "pisica-angora-turceasca",
+ "edits": [
+  {
+   "old": "Sursa nu dă date pentru TICA și FIFe.",
+   "new": "Rasa este recunoscută și de TICA și de <a href=\"https://fifeweb.org/cats/breeds/turkish-angora/\">FIFe</a> (cod TUA).",
+   "where": "contentHtml"
+  },
+  {
+   "old": "Sursa folosită nu indică greutatea sau dacă blana are un singur strat, deci nu le cifrez.",
+   "new": "Adulții cântăresc de regulă 2,3–4,5 kg (5–10 livre). Blana nu are subpăr, deci are un singur strat (<a href=\"https://vcahospitals.com/know-your-pet/cat-breeds/turkish-angora\">VCA</a>).",
+   "where": "contentHtml"
+  },
+  {
+   "old": "Nesursată",
+   "new": "2,3–4,5 kg",
+   "where": "contentHtml (celula Greutate a angorei din tabelul comparativ; apariție unică)"
+  },
+  {
+   "old": "Sursa folosită nu indică o speranță de viață. Nu am găsit un studiu de longevitate dedicat rasei, deci nu cifrez un interval.",
+   "new": "Speranța de viață este de 15–20 de ani (<a href=\"https://vcahospitals.com/know-your-pet/cat-breeds/turkish-angora\">VCA</a>).",
+   "where": "contentHtml"
+  },
+  {
+   "old": "; sursa nu dă procente",
+   "new": ". La pisicile albe în general, 65–85% dintre cele cu ambii ochi albaștri sunt surde (<a href=\"https://www.vet.cornell.edu/node/3999\">Cornell Feline Health Center</a>)",
+   "where": "contentHtml"
+  },
+  {
+   "old": "; sursa nu dă frecvențe",
+   "new": "",
+   "where": "contentHtml (apare de 2 ori: ataxie și cardiomiopatie; se elimină ambele)"
+  },
+  {
+   "old": "Sursa însăși are marcaje de verificare și părți bazate pe surse neprimare, deci tratează aceste informații ca orientative. ",
+   "new": "",
+   "where": "contentHtml"
+  }
+ ],
+ "fieldEdits": [
+  {
+   "field": "tldr",
+   "old": "Nu am găsit date de greutate sau longevitate din surse autoritare.",
+   "new": "Cântărește de regulă 2,3–4,5 kg și trăiește 15–20 de ani."
+  }
+ ],
+ "fieldSet": [
+  {
+   "field": "greutate",
+   "value": "2,3–4,5 kg",
+   "source": "https://vcahospitals.com/know-your-pet/cat-breeds/turkish-angora"
+  },
+  {
+   "field": "speranta_viata",
+   "value": "15–20 ani",
+   "source": "https://vcahospitals.com/know-your-pet/cat-breeds/turkish-angora"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://vcahospitals.com/know-your-pet/cat-breeds/turkish-angora",
+   "title": "VCA Animal Hospitals – Turkish Angora",
+   "used_for": "greutate 5–10 lb; durată de viață 15–20 ani; „It has no undercoat”"
+  },
+  {
+   "url": "https://www.vet.cornell.edu/node/3999",
+   "title": "Cornell Feline Health Center – Ask Elizabeth: White Cats and Blindness/Deafness",
+   "used_for": "65–85% surditate la pisicile albe cu ambii ochi albaștri"
+  },
+  {
+   "url": "https://lsu.edu/vetmed/deafness/catbreeds.php",
+   "title": "LSU (G. Strain) – Cat Breeds With Congenital Deafness",
+   "used_for": "confirmare: angora turcească albă e pe listă, fără date de prevalență pe rasă"
+  },
+  {
+   "url": "https://fifeweb.org/cats/breeds/turkish-angora/",
+   "title": "FIFe – Turkish Angora (TUA)",
+   "used_for": "recunoaștere FIFe"
+  },
+  {
+   "url": "https://tica.org/wp-content/uploads/2018/08/Turkish-Angora-Breed-Seminar.pdf",
+   "title": "TICA Turkish Angora Breed Committee – Breed Seminar (citit prin web.archive.org; tica.org răspunde 403)",
+   "used_for": "recunoaștere TICA (standard, reguli de campionat)"
+  }
+ ],
+ "notes": "Nu am găsit frecvențe pentru ataxia la pui sau HCM la rasă; am eliminat doar „; sursa nu dă frecvențe” (o singură edit, înlocuiește ambele apariții). Anul recunoașterii TICA nu l-am confirmat dintr-o sursă deschisă, deci nu l-am trecut. VCA dă campionat CFA în 1972, articolul spune 1973; nu am modificat."
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "nebelung",
+  "edits": [
+    {
+      "old": "După unele surse, TICA i-a acordat statut de campionat în 1997.",
+      "new": "TICA i-a acordat statut de campionat în mai 1997 (<a href=\"https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/nebelung/\">GCCF</a>).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Greutatea adultă este în general între 3,6 și 6,8 kg, după sursă.",
+      "new": "Adulții cântăresc între 3,6 și 7,3 kg (8–16 livre), iar masculii sunt vizibil mai grei decât femelele (GCCF).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Speranța de viață este de 15–18 ani, după sursele consultate.",
+      "new": "Speranța de viață medie este de 15–18 ani (<a href=\"https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/nebelung/\">GCCF</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [
+    {
+      "field": "greutate",
+      "value": "3,6–7,3 kg",
+      "source": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/nebelung/"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/nebelung/",
+      "title": "GCCF – Nebelung (breed profile)",
+      "used_for": "statut de campionat TICA din mai 1997; greutate 8–16 lb; durată de viață medie 15–18 ani"
+    },
+    {
+      "url": "https://fifeweb.org/cats/breeds/",
+      "title": "FIFe – Breeds",
+      "used_for": "confirmare: Nebelung nu figurează între rasele recunoscute de FIFe"
+    }
+  ],
+  "notes": "„Sursele diferă la identitatea tatălui” a rămas (e o constatare, nu o frază de proces)."
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "capra-neagra",
+  "edits": [
+    {
+      "old": "Sursele consultate nu dau o categorie separată pentru subspecia carpatică.",
+      "new": "Capra neagră din Carpați nu are o categorie IUCN proprie: este inclusă în evaluarea speciei Rupicapra rupicapra, la risc minim (<a href=\"https://zenodo.org/records/6773111\">Handbook of the Mammals of the World</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://zenodo.org/records/6773111",
+      "title": "Handbook of the Mammals of the World vol. 2 (2011), p. 699 – Rupicapra carpatica (tratament Plazi/Zenodo)",
+      "used_for": "„Classified as Least Concern on The IUCN Red List (under R. rupicapra)”"
+    }
+  ],
+  "notes": "Fără cifre noi."
+}

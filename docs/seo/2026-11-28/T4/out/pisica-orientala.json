@@ -1,0 +1,46 @@
+{
+  "slug": "pisica-orientala",
+  "edits": [
+    {
+      "old": "Greutatea diferă între surse: una dă 4–6,5 kg, alta 3–4,5 kg la masculi și 2–3,5 kg la femele.",
+      "new": "Adulții cântăresc de regulă 3,6–6,4 kg (8–14 livre), după <a href=\"https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/oriental/\">GCCF</a>.",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Circa 2–6,5 kg, după sursă",
+      "new": "3,6–6,4 kg",
+      "where": "contentHtml (tabel comparativ)"
+    },
+    {
+      "old": "O sursă spune că poate trăi 15 ani sau mai mult. Sursele consultate nu detaliază boli specifice, așa că ai nevoie de informații de la crescător și de la medicul veterinar.",
+      "new": "Speranța de viață este de 12–15 ani. Fiind rudă apropiată a siamezei, poate moșteni atrofia retiniană progresivă, care duce treptat la orbire și pentru care există test ADN. În rasă au fost descrise și amiloidoza familială, cu depuneri de amiloid în ficat, și sindromul puiului cu torace turtit (<a href=\"https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/oriental/\">GCCF</a>).",
+      "where": "contentHtml (apare de 2 ori; se înlocuiesc ambele)"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [
+    {
+      "field": "greutate",
+      "value": "3,6–6,4 kg",
+      "source": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/oriental/"
+    },
+    {
+      "field": "speranta_viata",
+      "value": "12–15 ani",
+      "source": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/oriental/"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/oriental/",
+      "title": "GCCF – Oriental (breed profile)",
+      "used_for": "greutate 8–14 lb; speranță de viață 12–15 ani; PRA cu test ADN, amiloidoză hepatică familială, flat chested kitten syndrome"
+    },
+    {
+      "url": "https://cfa.org/breed/oriental/",
+      "title": "CFA – Oriental",
+      "used_for": "confirmare: PRA recesivă detectabilă prin test genetic, amiloidoză"
+    }
+  ],
+  "notes": "Câmpul speranta_viata nu exista; propus nou. Alte formulări cu „sursele” (culori, copii, începuturi) nu țin de documentare la persoana I și au rămas."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "scottish-fold",
+ "edits": [
+  {
+   "old": "Sursa folosită nu indică o speranță de viață. Nu am găsit un studiu de longevitate dedicat rasei, deci nu cifrez un interval.",
+   "new": "Durata de viață indicată este de 14–16 ani (<a href=\"https://vcahospitals.com/know-your-pet/cat-breeds/scottish-fold\">VCA</a>).",
+   "where": "contentHtml"
+  }
+ ],
+ "fieldEdits": [],
+ "fieldSet": [
+  {
+   "field": "speranta_viata",
+   "value": "14–16 ani",
+   "source": "https://vcahospitals.com/know-your-pet/cat-breeds/scottish-fold"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://vcahospitals.com/know-your-pet/cat-breeds/scottish-fold",
+   "title": "VCA Animal Hospitals – Scottish Fold",
+   "used_for": "durată de viață 14–16 ani (greutate 6–13 lb, compatibilă cu câmpul 2,7–6 kg)"
+  }
+ ],
+ "notes": "Rasa nu apare în tabelul pe rase din Teng et al. 2024 (sub 15 decese), iar GCCF/FIFe nu o recunosc; singura cifră solidă găsită e VCA. „sursele descriu toate pisicile Fold ca afectate” a rămas (atribuire, nu frază de proces)."
+}

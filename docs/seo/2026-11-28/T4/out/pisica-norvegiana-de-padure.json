@@ -1,0 +1,36 @@
+{
+ "slug": "pisica-norvegiana-de-padure",
+ "edits": [
+  {
+   "old": "Sursa folosită nu indică o speranță de viață. Nu am găsit un studiu de longevitate dedicat rasei, deci nu cifrez un interval.",
+   "new": "GCCF indică o durată de viață obișnuită de 14–16 ani. Datele veterinare din Marea Britanie dau o speranță de viață la naștere de 9,95 ani, calculată însă pe doar 15 decese (<a href=\"https://doi.org/10.1177/1098612X241234556\">Teng et al., 2024, VetCompass</a>).",
+   "where": "contentHtml"
+  },
+  {
+   "old": "Nu există cifre de prevalență din surse autoritare. ",
+   "new": "",
+   "where": "contentHtml"
+  }
+ ],
+ "fieldEdits": [],
+ "fieldSet": [
+  {
+   "field": "speranta_viata",
+   "value": "14–16 ani (GCCF)",
+   "source": "GCCF (orchestrator: range instead of small-sample UK figure)"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/norwegian-forest-cat/",
+   "title": "GCCF – Norwegian Forest Cat (breed profile)",
+   "used_for": "durată de viață 14–16 ani"
+  },
+  {
+   "url": "https://doi.org/10.1177/1098612X241234556",
+   "title": "Teng KT, Brodbelt DC, Church DB, O'Neill DG. Life tables of annual life expectancy and risk factors for mortality in cats in the UK. J Feline Med Surg 2024;26(5) (VetCompass), Table 6 (text complet: PMC11156239)",
+   "used_for": "speranța de viață la naștere pe rase"
+  }
+ ],
+ "notes": "Valoarea câmpului urmează convenția celorlalte fișe (studiu UK); alternativ, 14–16 ani (GCCF). „Nu există cifre de prevalență din surse autoritare.” a fost eliminată; fraza următoare („Cere crescătorului teste…”) rămâne."
+}

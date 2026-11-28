@@ -1,0 +1,30 @@
+{
+  "slug": "ciobanesc-cehoslovac",
+  "edits": [
+    {
+      "old": "Nu cifra mișcarea la ore anume, pentru că nu există o sursă oficială care s-o facă.",
+      "new": "Standardul FCI nu stabilește un număr de ore de mișcare; contează varietatea și constanța activității.",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Nu am găsit o reglementare specială pentru hibrizi lup-câine, deci verifică la autoritățile locale.",
+      "new": "FCI recunoaște ciobănescul cehoslovac ca rasă de câine (<a href=\"https://www.fci.be/en/nomenclature/CZECHOSLOVAKIAN-WOLFDOG-332.html\">standardul FCI nr. 332</a>). Regulile pentru hibrizii lup-câine diferă de la o țară la alta, deci verifică la autoritățile locale.",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://www.fci.be/en/nomenclature/CZECHOSLOVAKIAN-WOLFDOG-332.html",
+      "title": "FCI – Czechoslovakian Wolfdog (standard nr. 332)",
+      "used_for": "recunoaștere FCI ca rasă (definitiv 30.05.1999, grupa 1)"
+    },
+    {
+      "url": "https://www.nationalgeographic.com/animals/article/wolfdogs-pets-hybrids-europe-illegal-conservation",
+      "title": "National Geographic (2025) – wolfdogs in Europe",
+      "used_for": "regulile pentru hibrizi lup-câine diferă între țări (ex. Italia: minimum 4 generații în captivitate)"
+    }
+  ],
+  "notes": "Rasa nu apare în tabelul McMillan 2024. Fraza despre mișcare nu era prinsă de regex, dar era o frază despre surse; reformulată fără cifră."
+}

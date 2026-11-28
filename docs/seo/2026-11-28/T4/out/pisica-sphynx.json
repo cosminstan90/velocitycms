@@ -1,0 +1,41 @@
+{
+ "slug": "pisica-sphynx",
+ "edits": [
+  {
+   "old": "Sursa folosită nu dă greutatea, deci nu o cifrez.",
+   "new": "Femelele cântăresc de regulă 2,7–3,6 kg (6–8 livre), iar masculii 3,6–5 kg (8–11 livre), după <a href=\"https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/sphynx/\">GCCF</a>.",
+   "where": "contentHtml"
+  },
+  {
+   "old": "Sursa folosită nu indică o speranță de viață. Nu am găsit un studiu de longevitate dedicat rasei, deci nu cifrez un interval.",
+   "new": "GCCF indică o durată de viață de 15 ani sau mai mult. Datele veterinare din Marea Britanie arată însă pentru Sphynx o speranță de viață la naștere de doar 6,68 ani, cea mai mică dintre rasele analizate, pe baza a 18 decese (<a href=\"https://doi.org/10.1177/1098612X241234556\">Teng et al., 2024, VetCompass</a>).",
+   "where": "contentHtml"
+  }
+ ],
+ "fieldEdits": [],
+ "fieldSet": [
+  {
+   "field": "greutate",
+   "value": "2,7–5 kg",
+   "source": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/sphynx/"
+  },
+  {
+   "field": "speranta_viata",
+   "value": "15 ani sau mai mult (GCCF)",
+   "source": "GCCF (orchestrator: range instead of small-sample UK figure)"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/sphynx/",
+   "title": "GCCF – Sphynx (breed profile)",
+   "used_for": "greutate femele 6–8 lb, masculi 8–11 lb; durată de viață 15 ani sau mai mult"
+  },
+  {
+   "url": "https://doi.org/10.1177/1098612X241234556",
+   "title": "Teng KT, Brodbelt DC, Church DB, O'Neill DG. Life tables of annual life expectancy and risk factors for mortality in cats in the UK. J Feline Med Surg 2024;26(5) (VetCompass), Table 6 (text complet: PMC11156239)",
+   "used_for": "speranța de viață la naștere pe rase"
+  }
+ ],
+ "notes": "Tabelul comparativ are două celule „Nesursată” (Sphynx și siameză) pe rândul Greutate; nu le-am editat, pentru că înlocuirea textului ar atinge ambele celule. Valori corecte: Sphynx 2,7–5 kg (GCCF), siameză 3,6–6,8 kg (GCCF)."
+}

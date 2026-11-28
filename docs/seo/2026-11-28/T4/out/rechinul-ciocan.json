@@ -1,0 +1,30 @@
+{
+  "slug": "rechinul-ciocan",
+  "edits": [
+    {
+      "old": "Sursele consultate pentru acest articol nu detaliază categoriile lor.",
+      "new": "Rechinul-ciocan scalop (Sphyrna lewini) este tot critic periclitat (CR) (<a href=\"https://www.fishbase.se/summary/Sphyrna-lewini.html\">FishBase, după IUCN</a>). Rechinul-ciocan neted (Sphyrna zygaena) este vulnerabil (VU) (<a href=\"https://www.fishbase.se/summary/Sphyrna-zygaena.html\">FishBase</a>). Specia mică Sphyrna tiburo este periclitată (EN) (<a href=\"https://www.fishbase.se/summary/Sphyrna-tiburo.html\">FishBase</a>).",
+      "where": "contentHtml"
+    }
+  ],
+  "fieldEdits": [],
+  "fieldSet": [],
+  "sources": [
+    {
+      "url": "https://www.fishbase.se/summary/Sphyrna-lewini.html",
+      "title": "FishBase – Sphyrna lewini (IUCN Red List: CR A2bd, evaluat 08.11.2018)",
+      "used_for": "statut IUCN rechin-ciocan scalop"
+    },
+    {
+      "url": "https://www.fishbase.se/summary/Sphyrna-zygaena.html",
+      "title": "FishBase – Sphyrna zygaena (IUCN: VU A2bd, evaluat 08.11.2018)",
+      "used_for": "statut IUCN rechin-ciocan neted"
+    },
+    {
+      "url": "https://www.fishbase.se/summary/Sphyrna-tiburo.html",
+      "title": "FishBase – Sphyrna tiburo (IUCN: EN A2bcd, evaluat 02.07.2019)",
+      "used_for": "statut IUCN S. tiburo"
+    }
+  ],
+  "notes": "iucnredlist.org răspunde 403 la fetch; categoriile sunt luate din câmpul IUCN afișat de FishBase (Red List versiunea 2025-2). Celelalte specii din familie nu au fost verificate."
+}

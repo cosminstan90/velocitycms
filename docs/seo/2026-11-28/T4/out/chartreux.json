@@ -1,0 +1,62 @@
+{
+  "slug": "chartreux",
+  "edits": [
+    {
+      "old": "O sursă spune că CFA a recunoscut-o în 1987, dar nu am găsit o a doua confirmare.",
+      "new": "CFA a acceptat-o în registru în 1979 și i-a acordat statut de campionat în 1987 (<a href=\"https://cfa.org/chartreux-article/\">CFA</a>).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Greutatea diferă între surse: una dă 6–9 livre, alta 9–11 livre, adică circa 2,7–5 kg.",
+      "new": "Masculii maturi pot ajunge la circa 6,4 kg (14 livre), după CFA, iar <a href=\"https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/chartreux/\">GCCF</a> indică pentru rasă 5–8,2 kg (11–18 livre).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "Sursele dau 12–15 ani, 12–16 ani sau 11–15 ani.",
+      "new": "Speranța de viață este de 12–15 ani (<a href=\"https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/chartreux/\">GCCF</a>).",
+      "where": "contentHtml"
+    },
+    {
+      "old": "11–16 ani, după surse",
+      "new": "12–15 ani",
+      "where": "contentHtml (introducere + tabel comparativ; ambele apariții)"
+    }
+  ],
+  "fieldEdits": [
+    {
+      "field": "tldr",
+      "old": "Speranța de viață este de 11–16 ani.",
+      "new": "Speranța de viață este de 12–15 ani."
+    }
+  ],
+  "fieldSet": [
+    {
+      "field": "greutate",
+      "value": "5–8,2 kg",
+      "source": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/chartreux/"
+    },
+    {
+      "field": "speranta_viata",
+      "value": "12–15 ani",
+      "source": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/chartreux/"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cfa.org/chartreux-article/",
+      "title": "CFA – The Chartreux (Debra Rexelle, articol de istoric pe cfa.org)",
+      "used_for": "acceptare în registru oct. 1979, provizoriu 1986, campionat 1987"
+    },
+    {
+      "url": "https://cfa.org/breed/chartreux/",
+      "title": "CFA – Chartreux (breed profile)",
+      "used_for": "masculii maturi pot cântări până la 14 lb; femelele vizibil mai mici"
+    },
+    {
+      "url": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/chartreux/",
+      "title": "GCCF – Chartreux (breed profile)",
+      "used_for": "greutate 11–18 lb; durată de viață 12–15 ani"
+    }
+  ],
+  "notes": "Anul CFA 1987 confirmat pe cfa.org (statut de campionat; registru din 1979). Vechiul 2,7–5 kg (6–11 livre) era sub cifrele CFA/GCCF, de aceea propun câmpul greutate 5–8,2 kg (GCCF); CFA dă doar un maxim de circa 6,4 kg la masculi. „Sursele descriu chartreux ca…” e o atribuire obișnuită și a rămas."
+}

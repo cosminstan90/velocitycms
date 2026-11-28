@@ -1,0 +1,26 @@
+{
+ "slug": "pisica-bengaleza",
+ "edits": [
+  {
+   "old": "Sursa folosită nu indică greutatea, deci nu o cifrez.",
+   "new": "Femelele cântăresc 3,6–5,4 kg, iar masculii 4,5–6,8 kg (<a href=\"https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/bengal/\">GCCF</a>).",
+   "where": "contentHtml"
+  }
+ ],
+ "fieldEdits": [],
+ "fieldSet": [
+  {
+   "field": "greutate",
+   "value": "3,6–6,8 kg",
+   "source": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/bengal/"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/bengal/",
+   "title": "GCCF – Bengal (breed profile)",
+   "used_for": "greutate: femele 8–12 lb (3,6–5,4 kg), masculi 10–15 lb (4,5–6,8 kg)"
+  }
+ ],
+ "notes": "Tabelul comparativ are două celule „Nesursată” (greutatea Bengal și speranța de viață a celei de-a treia rase); nu le-am editat, pentru că înlocuirea textului le-ar atinge pe amândouă. Valoare corectă pentru greutatea Bengal: 3,6–6,8 kg (GCCF). GCCF dă și 12–16 ani durată de viață; câmpul speranta_viata (8,51 ani, studiu UK = Teng et al. 2024, verificat în Table 6) rămâne."
+}
