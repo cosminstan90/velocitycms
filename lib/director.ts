@@ -147,21 +147,21 @@ export function listingCard(l: CardSource): ListingCardProps {
 /** Caile din sitemap: /director apare doar cand exista fise publicate, la fel tipurile si orasele. */
 export function buildDirectoryPaths(
   listings: Array<{ type: ListingType; citySlug: string; slug: string; updatedAt: Date }>,
-): Array<{ path: string; lastModified: Date; priority: number }> {
+): Array<{ path: string; lastModified: Date }> {
   if (listings.length === 0) return []
   const newest = (items: Array<{ updatedAt: Date }>) =>
     items.reduce((max, i) => (i.updatedAt > max ? i.updatedAt : max), items[0].updatedAt)
 
-  const out = [{ path: '/director', lastModified: newest(listings), priority: 0.7 }]
+  const out = [{ path: '/director', lastModified: newest(listings) }]
   for (const type of LISTING_TYPES) {
     const ofType = listings.filter((l) => l.type === type)
     if (ofType.length === 0) continue
-    out.push({ path: typeListPath(type), lastModified: newest(ofType), priority: 0.7 })
+    out.push({ path: typeListPath(type), lastModified: newest(ofType) })
     const citySlugs = [...new Set(ofType.map((l) => l.citySlug))]
     for (const citySlug of citySlugs) {
       const inCity = ofType.filter((l) => l.citySlug === citySlug)
-      out.push({ path: cityListPath(type, citySlug), lastModified: newest(inCity), priority: 0.6 })
-      for (const l of inCity) out.push({ path: listingPath(l), lastModified: l.updatedAt, priority: 0.6 })
+      out.push({ path: cityListPath(type, citySlug), lastModified: newest(inCity) })
+      for (const l of inCity) out.push({ path: listingPath(l), lastModified: l.updatedAt })
     }
   }
   return out
