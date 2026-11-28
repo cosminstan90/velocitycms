@@ -11,7 +11,7 @@
  */
 import { prisma } from '@/lib/prisma'
 import { ogImages } from '@/lib/default-og'
-import { parsePageParam } from '@/lib/pagination'
+import { parsePageParam, isPageOutOfRange } from '@/lib/pagination'
 import { ArticleDispatcher, CategoryDispatcher } from '@/components/frontend/TemplateDispatcher'
 import { generatePostSchema, generateCategorySchema } from '@/lib/seo/schema-generator'
 import { buildCanonicalUrl } from '@/lib/seo/canonical-builder'
@@ -204,6 +204,8 @@ export default async function CategorySlugPage({ params }: Props) {
 
     const posts = await mapPostsWithImages(rawPosts as any)
     const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE)
+    // Pagina peste ultima: 404, nu o intrare ISR noua pe fiecare numar de pagina (pagina 1 e mereu valida).
+    if (isPageOutOfRange(currentPage, totalPages)) notFound()
 
     const metaSub = withContentMeta(subCategory, `${categorySlug}/${slug}`)
     const schemaCat = { id: subCategory.id, name: subCategory.name, slug: subCategory.slug, description: subCategory.description, metaTitle: metaSub.metaTitle, metaDesc: metaSub.metaDesc, parent: parentCategory ? { name: parentCategory.name, slug: parentCategory.slug } : null }
@@ -251,6 +253,8 @@ export default async function CategorySlugPage({ params }: Props) {
     if (target) permanentRedirect(target)
     notFound()
   }
+  // Articolul nu are paginare: ?page=N (N >= 2) da 404.
+  if (currentPage > 1) notFound()
 
   const { siteName, siteUrl, defaultOgImage, template, seo } = await getSiteData(post.siteId)
   const featuredImage = await fetchFeaturedImage(post.featuredImageId)

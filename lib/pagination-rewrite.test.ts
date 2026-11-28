@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isInternalPaginationPath, paginationRewritePath, requestedPage } from './pagination-rewrite'
+import { isInternalPaginationPath, paginationRewritePath, requestedPage, MAX_REWRITE_PAGE } from './pagination-rewrite'
 
 describe('requestedPage', () => {
   it('only pages >= 2 are rewritten; page 1, invalid and missing values stay on the static page', () => {
@@ -7,8 +7,11 @@ describe('requestedPage', () => {
     expect(requestedPage(' 7 ')).toBe(7)
     for (const v of [null, undefined, '', '1', '0', '-3', 'abc', '2.5', '1e3']) expect(requestedPage(v)).toBeNull()
   })
-  it('caps at MAX_PAGE', () => {
-    expect(requestedPage('99999999')).toBe(10000)
+  it('caps at MAX_REWRITE_PAGE (500)', () => {
+    expect(MAX_REWRITE_PAGE).toBe(500)
+    expect(requestedPage('500')).toBe(500)
+    expect(requestedPage('501')).toBe(500)
+    expect(requestedPage('99999999')).toBe(500)
   })
 })
 

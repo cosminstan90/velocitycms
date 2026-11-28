@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { ogImages } from '@/lib/default-og'
-import { parsePageParam } from '@/lib/pagination'
+import { parsePageParam, isPageOutOfRange } from '@/lib/pagination'
+import { notFound } from 'next/navigation'
 import { CategoryDispatcher } from '@/components/frontend/TemplateDispatcher'
 import type { Metadata } from 'next'
 
@@ -129,6 +130,8 @@ export default async function BlogPage({ params }: Props) {
   }
 
   const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE)
+  // Pagina peste ultima: 404, nu o intrare ISR noua pe fiecare numar de pagina (pagina 1 e mereu valida).
+  if (isPageOutOfRange(currentPage, totalPages)) notFound()
 
   return (
     <CategoryDispatcher

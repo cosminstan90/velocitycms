@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parsePageParam, MAX_PAGE } from './pagination'
+import { parsePageParam, isPageOutOfRange, MAX_PAGE } from './pagination'
 
 describe('parsePageParam', () => {
   it('lipsa parametrului -> pagina 1', () => {
@@ -45,5 +45,19 @@ describe('parsePageParam', () => {
     expect(parsePageParam(['2', '5'])).toBe(2)
     expect(parsePageParam([])).toBe(1)
     expect(parsePageParam(['abc', '3'])).toBe(1)
+  })
+})
+
+describe('isPageOutOfRange', () => {
+  it('page 1 is always valid, even for an empty listing', () => {
+    expect(isPageOutOfRange(1, 0)).toBe(false)
+    expect(isPageOutOfRange(1, 1)).toBe(false)
+  })
+  it('pages up to the last one are valid, past it they are out of range', () => {
+    expect(isPageOutOfRange(2, 0)).toBe(true)
+    expect(isPageOutOfRange(2, 1)).toBe(true)
+    expect(isPageOutOfRange(4, 4)).toBe(false)
+    expect(isPageOutOfRange(5, 4)).toBe(true)
+    expect(isPageOutOfRange(MAX_PAGE, 4)).toBe(true)
   })
 })

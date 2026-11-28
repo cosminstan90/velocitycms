@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { ogImages } from '@/lib/default-og'
-import { parsePageParam } from '@/lib/pagination'
+import { parsePageParam, isPageOutOfRange } from '@/lib/pagination'
 import { TagDispatcher } from '@/components/frontend/TemplateDispatcher'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -87,6 +87,9 @@ export default async function TagPage({ params }: Props) {
       where: { status: 'PUBLISHED', siteId: siteId!, tags: { some: { tagId: tag.id } } },
     }),
   ])
+  const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE)
+  // Pagina peste ultima: 404, nu o intrare ISR noua pe fiecare numar de pagina (pagina 1 e mereu valida).
+  if (isPageOutOfRange(currentPage, totalPages)) notFound()
 
   const imageIds = rawPosts.map((p) => p.featuredImageId).filter((id): id is string => !!id)
   const mediaMap = new Map(
@@ -133,7 +136,7 @@ export default async function TagPage({ params }: Props) {
       template={template}
       tag={{ ...tag, description }}
       posts={posts}
-      pagination={{ currentPage, totalPages: Math.ceil(totalCount / POSTS_PER_PAGE), totalCount }}
+      pagination={{ currentPage, totalPages, totalCount }}
       site={{ siteName, siteUrl }}
       categories={navCategories}
       />

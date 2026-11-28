@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { ogImages } from '@/lib/default-og'
-import { parsePageParam } from '@/lib/pagination'
+import { parsePageParam, isPageOutOfRange } from '@/lib/pagination'
 import { CategoryDispatcher } from '@/components/frontend/TemplateDispatcher'
 import StaticPageTemplate from '@/components/frontend/shared/StaticPageTemplate'
 import { generateCategorySchema, generatePageSchema } from '@/lib/seo/schema-generator'
@@ -161,6 +161,8 @@ export default async function SlugPage({ params }: Props) {
     })
 
     const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE)
+    // Pagina peste ultima: 404, nu o intrare ISR noua pe fiecare numar de pagina (pagina 1 e mereu valida).
+    if (isPageOutOfRange(currentPage, totalPages)) notFound()
 
     const metaCat = withContentMeta(category, slug)
     const schemaCategory = {
@@ -199,6 +201,8 @@ export default async function SlugPage({ params }: Props) {
   })
 
   if (page) {
+    // Pagina statica nu are paginare: ?page=N (N >= 2) da 404.
+    if (currentPage > 1) notFound()
     const site = await prisma.site.findUnique({ where: { id: page.siteId } })
     const seo = await prisma.seoSettings.findFirst({ where: { siteId: page.siteId } })
     const siteData = {

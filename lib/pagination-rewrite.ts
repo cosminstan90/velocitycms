@@ -8,9 +8,13 @@
  * deci este si ea ISR, cate o intrare in cache pe fiecare pagina. Pagina 1 (URL-ul canonic,
  * fara `?page` sau cu `?page=1` / valoare invalida, ca pana acum) nu este rescrisa.
  */
-import { MAX_PAGE } from './pagination'
-
 export const PAGINATION_PREFIX = '/vcms-paginare'
+
+/**
+ * Cea mai mare pagina rescrisa; numerele mai mari ajung toate pe aceasta (un singur raspuns 404 in cache).
+ * Cea mai lunga listare are cateva zeci de pagini; paginile peste ultima dau 404 (isPageOutOfRange).
+ */
+export const MAX_REWRITE_PAGE = 500
 
 /** Primul segment al rutelor statice/rezervate: nu sunt prinse de [slug] / [slug]/[subSlug]. */
 const RESERVED_FIRST_SEGMENTS = new Set([
@@ -39,7 +43,7 @@ export function requestedPage(raw: string | null | undefined): number | null {
   if (!v || !/^\d+$/.test(v)) return null
   const n = Number(v)
   if (n < 2) return null
-  return Math.min(n, MAX_PAGE)
+  return Math.min(n, MAX_REWRITE_PAGE)
 }
 
 /**
