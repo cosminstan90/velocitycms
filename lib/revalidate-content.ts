@@ -13,6 +13,7 @@ import { revalidatePath } from 'next/cache'
 import { buildPostPath } from '@/lib/seo/canonical-builder'
 import { revalidateNavigation } from '@/lib/navigation'
 import { PAGINATED_ROUTE_PATTERNS } from '@/lib/pagination-rewrite'
+import { TEAM_PAGE_SLUG } from '@/lib/team'
 
 export type PathCategory = { slug: string; parent?: { slug: string } | null } | null | undefined
 export type PathPost = { slug: string; category?: PathCategory }
@@ -31,6 +32,8 @@ export const SITE_WIDE_PATHS = [
   '/feed.xml',
   '/llms.txt',
   '/llms-full.txt',
+  // /echipa: membrii sunt autorii/recenzentii articolelor publicate (lib/team-data.ts)
+  `/${TEAM_PAGE_SLUG}`,
 ] as const
 
 /** Tipare de ruta (fara grup) ale caror pagini depind de lista articolelor publicate. */

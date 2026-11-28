@@ -37,6 +37,8 @@ describe('plans', () => {
     ])
     expect(plan.paths.filter((p) => p === '/caini/rase/a')).toHaveLength(1)
     expect(plan.paths).toEqual(expect.arrayContaining(['/', '/index-a-z', '/liste', '/comparatie', '/sitemap.xml', '/feed.xml']))
+    // /echipa lists the authors/reviewers of published posts (T7) and is ISR (T1)
+    expect(plan.paths).toContain('/echipa')
     expect(plan.patterns).toEqual(expect.arrayContaining(['/liste/[slug]', '/comparatie/[slug]', '/eticheta/[slug]', '/autor/[slug]']))
     expect(plan.patterns).toContain('/vcms-paginare/[page]/[slug]/[subSlug]')
   })
