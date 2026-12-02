@@ -4,9 +4,11 @@ import { AI_TRAINING_BOTS, buildRobotsTxt } from './robots'
 const siteUrl = 'https://divet.ro/'
 
 describe('buildRobotsTxt', () => {
-  it('default: disallows admin/api/_next and lists both sitemaps', () => {
+  it('default: disallows admin/api, keeps /_next/ crawlable and lists both sitemaps', () => {
     const txt = buildRobotsTxt({ siteUrl })
-    expect(txt).toContain('User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /_next/')
+    expect(txt).toContain('User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n')
+    // CSS, JS si /_next/image trebuie sa ramana accesibile pentru randarea Googlebot.
+    expect(txt).not.toContain('/_next/')
     expect(txt).toContain('Sitemap: https://divet.ro/sitemap.xml')
     expect(txt).toContain('Sitemap: https://divet.ro/sitemap-images.xml')
     expect(txt).not.toContain('GPTBot')
