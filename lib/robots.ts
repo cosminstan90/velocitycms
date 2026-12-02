@@ -1,7 +1,9 @@
 /**
  * Corpul robots.txt, ca text brut (servit de app/robots.txt/route.ts).
  *
- * - Fara text personalizat: regulile implicite (admin/api/_next interzise) + sitemap-urile.
+ * - Fara text personalizat: regulile implicite (admin/api interzise) + sitemap-urile.
+ *   /_next/ NU se blocheaza: acolo sunt CSS-ul, JS-ul si imaginile optimizate (/_next/image) de care Googlebot are
+ *   nevoie ca sa randeze pagina si sa indexeze imaginile din ea.
  * - Cu text personalizat din /admin/seo: textul se serveste ASA CUM E (promisiunea din admin: „inlocuieste regulile
  *   generate automat"); adaugam doar liniile Sitemap care lipsesc.
  * - `blockAiTrainingBots` blocheaza DOAR crawlerele de antrenare. Crawlerele care aduc citari in cautarea AI
@@ -21,7 +23,7 @@ export const AI_TRAINING_BOTS = [
   'Omgilibot',
 ] as const
 
-export const DEFAULT_DISALLOW = ['/admin/', '/api/', '/_next/'] as const
+export const DEFAULT_DISALLOW = ['/admin/', '/api/'] as const
 
 export type RobotsInput = {
   siteUrl: string
