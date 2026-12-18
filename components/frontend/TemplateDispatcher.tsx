@@ -52,7 +52,13 @@ export function HomepageDispatcher({ template, ...props }: HomepageProps & { tem
 // ── Article ───────────────────────────────────────────────────────────────────
 
 type ArticleProps = React.ComponentProps<typeof DefaultArticle>
-type ArticleDispatcherProps = ArticleProps & {
+// Campuri suplimentare folosite doar de sablonul divet (atribuirea imaginii si lista de surse).
+type ArticleExtras = {
+  featuredImage?: { credit?: string | null; license?: string | null; sourceUrl?: string | null } | null
+  sources?: Array<{ title: string; url: string; publisher?: string }> | null
+}
+type ArticleDispatcherProps = Omit<ArticleProps, 'post'> & {
+  post: ArticleProps['post'] & ArticleExtras
   template: string
   categories?: NavCategoryItem[]
   fieldValues?: FieldValueItem[]

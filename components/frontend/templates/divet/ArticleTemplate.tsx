@@ -33,6 +33,8 @@ import { HEALTH_GROUP, HEALTH_KEYS } from '@/lib/health'
 import type { HealthLinks } from '@/lib/health-data'
 import { UrgencyBanner, HealthFacts, MedicalDisclaimer, HealthLinkList, ReviewedBy } from './HealthPanel'
 import ToolHint from './ToolHint'
+import { ImageCredit, SourcesList } from './SourcesPanel'
+import type { ArticleSource } from '@/lib/publisher/sources'
 import {
   planToolLinks,
   insertAfterSection,
@@ -83,7 +85,17 @@ interface ArticleTemplateProps {
     category: CategoryRef | null
     reviewedBy?: { name: string | null; slug: string | null; title: string | null; credentials: string | null } | null
     reviewedAt?: Date | string | null
-    featuredImage: { url: string; width: number | null; height: number | null; altText: string | null } | null
+    featuredImage: {
+      url: string
+      width: number | null
+      height: number | null
+      altText: string | null
+      credit?: string | null
+      license?: string | null
+      sourceUrl?: string | null
+    } | null
+    /** Surse citate (Post.sources), afisate ca lista „Surse" la finalul articolului. */
+    sources?: ArticleSource[] | null
     tags: Array<{ tag: { id: string; name: string; slug: string } }>
   }
   relatedPosts: Array<{
@@ -276,6 +288,7 @@ export default function ArticleTemplate({
             </div>
 
             {post.featuredImage ? (
+              <figure className="m-0 flex flex-col gap-1.5">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] border border-dv-border bg-dv-sunken">
                 {/* Candidatul LCP: preload in <head> + fetchpriority="high" (priority e depreciat in Next 16). */}
                 <Image
@@ -288,6 +301,12 @@ export default function ArticleTemplate({
                   className="object-cover"
                 />
               </div>
+              <ImageCredit
+                credit={post.featuredImage.credit}
+                license={post.featuredImage.license}
+                sourceUrl={post.featuredImage.sourceUrl}
+              />
+              </figure>
             ) : null}
           </header>
 
@@ -339,6 +358,7 @@ export default function ArticleTemplate({
           {!isHealth ? <HealthLinkList heading="Probleme de sănătate frecvente" links={healthLinks?.articles ?? []} /> : null}
           {!isHealth ? <HealthLinkList heading="Compară cu…" links={healthLinks?.comparisons ?? []} /> : null}
           {!isHealth ? <HealthLinkList heading="Apare în" links={healthLinks?.lists ?? []} /> : null}
+          <SourcesList sources={post.sources} />
           {isHealth ? <MedicalDisclaimer /> : null}
 
           {post.tags.length > 0 ? (

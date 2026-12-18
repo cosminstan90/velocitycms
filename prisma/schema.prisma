@@ -169,6 +169,8 @@ model Post {
   /// Recenzia medicala: se completeaza DOAR cand un medic real a citit articolul (ambele campuri impreuna).
   reviewedById       String?
   reviewedAt         DateTime?
+  /// Surse citate: [{ title, url, publisher? }]. Lista "Surse" din articol si citation in JSON-LD.
+  sources            Json?
   createdAt          DateTime       @default(now())
   updatedAt          DateTime       @updatedAt
   site               Site           @relation(fields: [siteId], references: [id], onDelete: Cascade)
@@ -223,6 +225,10 @@ model Media {
   urlOriginal  String?
   altText      String?
   caption      String?
+  /// Atribuire (autor / furnizor), licenta si pagina sursa a imaginii; afisate sub imaginea principala.
+  credit       String?
+  license      String?
+  sourceUrl    String?
   uploadedAt   DateTime @default(now())
   site         Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
 }
@@ -279,6 +285,8 @@ model SeoSettings {
   gscPropertyId       String?
   sitemapLastBuilt    DateTime?
   publisherToken      String?
+  /// Token separat pentru sistemul editorial: poate doar crea drafturi (fara publicare, fara suprascriere).
+  publisherDraftToken String?
   notifyEmail         String?
   notifyOnPublish     Boolean   @default(false)
   notifyOnBackup      Boolean   @default(true)

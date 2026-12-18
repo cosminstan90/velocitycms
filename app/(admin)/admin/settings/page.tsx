@@ -23,6 +23,8 @@ interface RecentPost {
 }
 
 interface PublisherSettings {
+  draftTokenMasked?: string | null
+  hasDraftToken?: boolean
   tokenMasked: string | null
   hasToken: boolean
   endpointUrl: string
@@ -87,6 +89,8 @@ function PublisherTab() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [revealedToken, setRevealedToken] = useState<string | null>(null)
+  const [revealedDraftToken, setRevealedDraftToken] = useState<string | null>(null)
+  const [regeneratingDraft, setRegeneratingDraft] = useState(false)
   const [regenerating, setRegenerating] = useState(false)
   const [copied, setCopied] = useState<string | null>(null)
 
@@ -128,6 +132,22 @@ function PublisherTab() {
       setCopied(key)
       setTimeout(() => setCopied(null), 2000)
     } catch { /* ignore */ }
+  }
+
+  async function handleRegenerateDraft() {
+    if (!confirm('Generezi un token draft-only nou? Cel vechi (dacă există) va fi invalidat imediat.')) return
+    setRegeneratingDraft(true)
+    try {
+      const res = await fetch('/api/publisher/settings?kind=draft', { method: 'POST' })
+      if (!res.ok) throw new Error(await res.text())
+      const data = await res.json() as { token: string; tokenMasked: string }
+      setRevealedDraftToken(data.token)
+      setSettings((prev) => prev ? { ...prev, draftTokenMasked: data.tokenMasked, hasDraftToken: true } : prev)
+    } catch (e) {
+      alert(e instanceof Error ? e.message : 'Eroare la regenerare')
+    } finally {
+      setRegeneratingDraft(false)
+    }
   }
 
   const displayToken = revealedToken ?? settings?.tokenMasked ?? null
@@ -197,6 +217,43 @@ function PublisherTab() {
                 </div>
                 <p className="text-xs text-slate-600 mt-1.5">
                   Folosit de SEO Publisher în headerul <code className="text-slate-500">X-CMS-Token</code>.
+                </p>
+              </div>
+
+              {/* Token draft-only */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="text-xs font-medium text-slate-400 uppercase tracking-wide flex items-center gap-1.5">
+                    <Key size={11} /> Token draft-only (sistem editorial)
+                  </label>
+                  <button
+                    onClick={handleRegenerateDraft}
+                    disabled={regeneratingDraft}
+                    className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors disabled:opacity-50"
+                  >
+                    <RefreshCw size={11} className={regeneratingDraft ? 'animate-spin' : ''} />
+                    {settings.hasDraftToken ? 'Regenerează' : 'Generează'}
+                  </button>
+                </div>
+                {revealedDraftToken && (
+                  <div className="mb-2 p-2.5 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+                    <p className="text-amber-300 text-xs font-medium mb-1">Token nou generat — copiați-l acum, nu va mai fi afișat!</p>
+                    <div className="flex items-center gap-2 bg-[#0f172a] rounded-md px-3 py-2">
+                      <code className="text-amber-200 text-xs font-mono flex-1 break-all">{revealedDraftToken}</code>
+                      <button onClick={() => copyToClipboard(revealedDraftToken, 'token-draft')} className="shrink-0 text-slate-400 hover:text-slate-200">
+                        {copied === 'token-draft' ? <CheckCircle2 size={13} className="text-emerald-400" /> : <Copy size={13} />}
+                      </button>
+                    </div>
+                  </div>
+                )}
+                <div className="flex items-center gap-2 bg-[#0f172a] border border-[#334155] rounded-lg px-3 py-2.5">
+                  <code className="text-slate-300 text-xs font-mono flex-1">
+                    {revealedDraftToken ?? settings.draftTokenMasked ?? <span className="text-slate-600 italic">Niciun token draft-only</span>}
+                  </code>
+                </div>
+                <p className="text-xs text-slate-600 mt-1.5">
+                  Același header <code className="text-slate-500">X-CMS-Token</code>, dar poate doar crea drafturi noi: nu publică, nu programează,
+                  nu suprascrie articole existente (409), nu creează categorii și nu setează recenzia medicală.
                 </p>
               </div>
 
