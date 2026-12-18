@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma'
 import { ogImages } from '@/lib/default-og'
 import { ArticleDispatcher } from '@/components/frontend/TemplateDispatcher'
 import { generatePostSchema } from '@/lib/seo/schema-generator'
+import { readSources } from '@/lib/publisher/sources'
 import { buildCanonicalUrl } from '@/lib/seo/canonical-builder'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -109,7 +110,7 @@ export default async function BlogPostPage({ params }: Props) {
   const featuredImage = post.featuredImageId
     ? await prisma.media.findUnique({
         where: { id: post.featuredImageId },
-        select: { url: true, altText: true, width: true, height: true },
+        select: { url: true, altText: true, width: true, height: true, credit: true, license: true, sourceUrl: true },
       })
     : null
 
@@ -163,7 +164,7 @@ export default async function BlogPostPage({ params }: Props) {
     createdAt: post.createdAt,
     author: post.author ? { name: post.author.name ?? null, email: post.author.email, slug: post.author.slug ?? null } : null,
     featuredImage: featuredImage
-      ? { url: featuredImage.url, altText: featuredImage.altText ?? null }
+      ? { url: featuredImage.url, altText: featuredImage.altText ?? null, credit: featuredImage.credit, license: featuredImage.license, sourceUrl: featuredImage.sourceUrl }
       : null,
     category: post.category ?? null,
     noIndex: post.noIndex,
@@ -182,8 +183,9 @@ export default async function BlogPostPage({ params }: Props) {
         template={site?.template ?? 'default'}
         post={{
           ...post,
+          sources: readSources(post.sources),
           featuredImage: featuredImage
-            ? { url: featuredImage.url, altText: featuredImage.altText ?? null, width: featuredImage.width ?? null, height: featuredImage.height ?? null }
+            ? { url: featuredImage.url, altText: featuredImage.altText ?? null, width: featuredImage.width ?? null, height: featuredImage.height ?? null, credit: featuredImage.credit, license: featuredImage.license, sourceUrl: featuredImage.sourceUrl }
             : null,
           author: post.author ?? null,
           category: post.category ?? null,

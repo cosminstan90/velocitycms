@@ -522,3 +522,27 @@ O comparație este un articol obișnuit în categoria rădăcină `comparatie`; 
 | `tldr` | text simplu, 2 propoziții | da |
 
 **`contentHtml` (300–500 de cuvinte unice):** primul `<p>` de 40–55 de cuvinte care răspunde direct („X și Y sunt două rase de… care diferă mai ales prin…”), apoi `<h2>Diferențe care contează</h2>` (3–4 diferențe concrete, fiecare cu implicația pentru stăpân), `<h2>Cui i se potrivește fiecare</h2>`, `<h2>Ce au în comun</h2>`. Nu repeta tabelul și nu copia fișele: trimite la ele cu linkuri interne. Cifrele apar doar dacă sunt în fișe sau au sursă linkată. Un titlu = o intenție (ex. „Labrador vs Golden Retriever: diferențe și asemănări”).
+
+---
+
+## Token draft-only, surse, atribuirea imaginii și previzualizare
+
+### Două tokenuri
+- **Token complet** (`publisherToken`): publică, programează (`scheduledAt`), actualizează articole după slug (upsert). Îl folosesc scripturile proprii.
+- **Token draft-only** (`publisherDraftToken`, Admin → Setări → SEO Publisher → „Token draft-only"): același header `X-CMS-Token`, dar:
+  - doar `status: "draft"` (altfel `403`); nicio programare (`scheduledAt` → `403`);
+  - **doar creează**: un slug sau `publisherPageId` existent dă `409` (cu `postId`, `slug`, `status` ale celui existent) și nu se scrie nimic;
+  - `categorySlug` + `subCategorySlug` obligatorii și **existente** (`422` altfel; nu se creează categorii);
+  - `slug` doar `a-z`, cifre și cratime (`400` altfel);
+  - nu poate seta recenzia medicală (`reviewerSlug`/`reviewedAt` → `403`);
+  - cu `featuredImageUrl` sunt obligatorii `featuredImageCredit`, `featuredImageLicense`, `featuredImageSourceUrl` (`400`), iar o imagine care nu se descarcă dă `422` (nu se creează articol fără imagine).
+
+### Câmpuri noi (ambele tokenuri)
+- `featuredImageCredit`, `featuredImageLicense`, `featuredImageSourceUrl`: salvate pe imagine (`Media.credit/license/sourceUrl`), afișate sub imaginea principală și în JSON-LD (`creditText`, `license` dacă e URL, `acquireLicensePage`). Nu mai ajung în `originalName`.
+- `sources`: `[{ "title": "...", "url": "https://...", "publisher": "..." }]`, maxim 20, doar `http(s)`; URL-urile duplicate se elimină. Se afișează ca listă „Surse" la finalul articolului și intră în JSON-LD ca `citation`. Câmp omis = sursele existente rămân; `[]` = se șterg. Nu se editează din editorul din admin (doar prin publisher).
+
+### Răspuns (adăugat)
+`{ success, postId, slug, status, url, previewUrl, scheduledAt, revalidated }`. `previewUrl` apare pentru drafturile din subcategorie: `/previzualizare/<postId>?exp=…&sig=…`, valabil 7 zile, `noindex`, exclus din `robots.txt`; fără semnătură validă dă `404`. Se semnează cu `AUTH_SECRET`: dacă acesta se schimbă, linkurile vechi nu mai merg.
+
+### Atenție la tokenul complet
+Un apel cu `status: "draft"` peste un slug **publicat** îl trece pe DRAFT și îi suprascrie conținutul. Pentru sistemul editorial folosiți exclusiv tokenul draft-only.

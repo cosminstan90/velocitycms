@@ -289,3 +289,43 @@ describe('health articles: reviewedBy only with a real reviewer and date', () =>
     expect(n).not.toHaveProperty('reviewedBy')
   })
 })
+
+describe('sources and image credit', () => {
+  it('emite citation din surse si creditText/license/acquireLicensePage pe imagine', () => {
+    const a = article(
+      generatePostSchema(
+        makePost({
+          featuredImage: {
+            url: '/uploads/x.webp',
+            altText: 'Un basenji',
+            credit: 'Foto: Ion Popescu',
+            license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:x.jpg',
+          },
+          sources: [{ title: 'Merck Veterinary Manual', url: 'https://www.merckvetmanual.com/a', publisher: 'Merck' }],
+        }),
+        site
+      )
+    ) as any
+    expect(a.image).toMatchObject({
+      creditText: 'Foto: Ion Popescu',
+      license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      acquireLicensePage: 'https://commons.wikimedia.org/wiki/File:x.jpg',
+    })
+    expect(a.citation).toEqual([
+      { '@type': 'CreativeWork', name: 'Merck Veterinary Manual', url: 'https://www.merckvetmanual.com/a', publisher: { '@type': 'Organization', name: 'Merck' } },
+    ])
+  })
+
+  it('o licenta text (nu URL) nu intra in cheia license; fara surse nu exista citation', () => {
+    const a = article(
+      generatePostSchema(
+        makePost({ featuredImage: { url: '/x.webp', altText: null, credit: 'Ion', license: 'CC BY-SA 4.0' } }),
+        site
+      )
+    ) as any
+    expect(a.image.license).toBeUndefined()
+    expect(a.image.creditText).toBe('Ion')
+    expect(a).not.toHaveProperty('citation')
+  })
+})

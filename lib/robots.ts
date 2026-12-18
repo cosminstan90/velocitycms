@@ -23,7 +23,7 @@ export const AI_TRAINING_BOTS = [
   'Omgilibot',
 ] as const
 
-export const DEFAULT_DISALLOW = ['/admin/', '/api/'] as const
+export const DEFAULT_DISALLOW = ['/admin/', '/api/', '/previzualizare/'] as const
 
 export type RobotsInput = {
   siteUrl: string

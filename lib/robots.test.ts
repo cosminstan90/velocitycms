@@ -6,7 +6,7 @@ const siteUrl = 'https://divet.ro/'
 describe('buildRobotsTxt', () => {
   it('default: disallows admin/api, keeps /_next/ crawlable and lists both sitemaps', () => {
     const txt = buildRobotsTxt({ siteUrl })
-    expect(txt).toContain('User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n')
+    expect(txt).toContain('User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /previzualizare/\n')
     // CSS, JS si /_next/image trebuie sa ramana accesibile pentru randarea Googlebot.
     expect(txt).not.toContain('/_next/')
     expect(txt).toContain('Sitemap: https://divet.ro/sitemap.xml')

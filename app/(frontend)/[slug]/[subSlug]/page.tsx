@@ -14,6 +14,7 @@ import { ogImages } from '@/lib/default-og'
 import { parsePageParam, isPageOutOfRange } from '@/lib/pagination'
 import { ArticleDispatcher, CategoryDispatcher } from '@/components/frontend/TemplateDispatcher'
 import { generatePostSchema, generateCategorySchema } from '@/lib/seo/schema-generator'
+import { readSources } from '@/lib/publisher/sources'
 import { buildCanonicalUrl } from '@/lib/seo/canonical-builder'
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
@@ -51,9 +52,11 @@ async function fetchFeaturedImage(id: string | null) {
   if (!id) return null
   const m = await prisma.media.findUnique({
     where: { id },
-    select: { url: true, altText: true, width: true, height: true },
+    select: { url: true, altText: true, width: true, height: true, credit: true, license: true, sourceUrl: true },
   })
-  return m ? { url: m.url, altText: m.altText ?? null, width: m.width ?? null, height: m.height ?? null } : null
+  return m
+    ? { url: m.url, altText: m.altText ?? null, width: m.width ?? null, height: m.height ?? null, credit: m.credit, license: m.license, sourceUrl: m.sourceUrl }
+    : null
 }
 
 async function mapPostsWithImages(posts: Array<{ id: string; featuredImageId: string | null; [key: string]: unknown }>) {
@@ -287,7 +290,10 @@ export default async function CategorySlugPage({ params }: Props) {
     metaTitle: post.metaTitle ?? null, metaDescription: post.metaDescription ?? null,
     publishedAt: post.publishedAt ?? null, updatedAt: post.updatedAt, createdAt: post.createdAt,
     author: post.author ? { name: post.author.name ?? null, email: post.author.email, slug: post.author.slug ?? null } : null,
-    featuredImage: featuredImage ? { url: featuredImage.url, altText: featuredImage.altText } : null,
+    featuredImage: featuredImage
+      ? { url: featuredImage.url, altText: featuredImage.altText, credit: featuredImage.credit, license: featuredImage.license, sourceUrl: featuredImage.sourceUrl }
+      : null,
+    sources: readSources(post.sources),
     category: post.category ?? null, noIndex: post.noIndex, canonicalUrl: post.canonicalUrl ?? null,
   }
   const schema = generatePostSchema(schemaPost, { siteName, siteUrl, defaultOgImage })
@@ -297,7 +303,7 @@ export default async function CategorySlugPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       <ArticleDispatcher
         template={template}
-        post={{ ...post, featuredImage, author: post.author ?? null, category: post.category ?? null }}
+        post={{ ...post, sources: readSources(post.sources), featuredImage, author: post.author ?? null, category: post.category ?? null }}
         relatedPosts={relatedPosts as any}
         site={{ siteName, siteUrl }}
         seoSettings={seo}

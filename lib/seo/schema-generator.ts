@@ -23,7 +23,9 @@ export interface SchemaPost {
   /** Recenzent medical real; se emite in schema doar impreuna cu `reviewedAt`. */
   reviewedBy?: { name: string | null; slug: string | null; title: string | null; credentials: string | null } | null
   reviewedAt?: Date | string | null
-  featuredImage: { url: string; altText: string | null } | null
+  featuredImage: { url: string; altText: string | null; credit?: string | null; license?: string | null; sourceUrl?: string | null } | null
+  /** Surse citate (Post.sources); se emit ca `citation`. */
+  sources?: Array<{ title: string; url: string; publisher?: string }> | null
   category: { name: string; slug: string; parent?: { name: string; slug: string } | null } | null
   noIndex: boolean
   canonicalUrl: string | null
@@ -178,7 +180,22 @@ function buildArticleSchema(
     inLanguage: 'ro-RO',
     isPartOf: { '@id': `${site.siteUrl}/#website` },
     ...(imageUrl && {
-      image: { '@type': 'ImageObject', url: imageUrl, ...(post.featuredImage?.altText && { caption: post.featuredImage.altText }) },
+      image: {
+        '@type': 'ImageObject',
+        url: imageUrl,
+        ...(post.featuredImage?.altText && { caption: post.featuredImage.altText }),
+        ...(post.featuredImage?.credit && { creditText: post.featuredImage.credit }),
+        ...(post.featuredImage?.license && /^https?:\/\//.test(post.featuredImage.license) && { license: post.featuredImage.license }),
+        ...(post.featuredImage?.sourceUrl && { acquireLicensePage: post.featuredImage.sourceUrl }),
+      },
+    }),
+    ...(post.sources?.length && {
+      citation: post.sources.map((src) => ({
+        '@type': 'CreativeWork',
+        name: src.title,
+        url: src.url,
+        ...(src.publisher && { publisher: { '@type': 'Organization', name: src.publisher } }),
+      })),
     }),
     ...(post.author && {
       author: {

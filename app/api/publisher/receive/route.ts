@@ -16,6 +16,8 @@ import { addSpeakableSchema, getFaqItemCount } from '@/lib/seo/speakable-schema'
 import { serverHtmlToTiptapJson } from '@/lib/tiptap/server-html-parser'
 import { getSmartScheduledAt } from '@/lib/publisher/scheduler'
 import { buildPublicPath, humanizeSlug } from '@/lib/publisher-paths'
+import { buildPreviewPath } from '@/lib/preview-token'
+import { normalizeSources } from '@/lib/publisher/sources'
 import fs from 'fs/promises'
 import { Prisma } from '@prisma/client'
 
@@ -58,7 +60,14 @@ export interface PublisherPayload {
   publisherPageId?: string | null
   publisherCampaign?: string | null
   featuredImageUrl?: string | null
+  /** Autorul / furnizorul imaginii (ex. "Foto: Ion Popescu / Unsplash"). Obligatoriu cu tokenul draft-only. */
   featuredImageCredit?: string | null
+  /** Licenta imaginii (ex. "CC BY-SA 4.0", "Unsplash License"). Obligatoriu cu tokenul draft-only. */
+  featuredImageLicense?: string | null
+  /** Pagina sursa a imaginii (Unsplash / Wikimedia Commons). Obligatoriu cu tokenul draft-only. */
+  featuredImageSourceUrl?: string | null
+  /** Surse citate: [{ title, url, publisher? }], maxim 20. Lipsa campului lasa sursele existente neschimbate. */
+  sources?: Array<{ title: string; url: string; publisher?: string }>
   siteId: string
   model?: string | null
   geoScore?: number | null
@@ -96,12 +105,16 @@ export async function POST(req: NextRequest) {
   let expectedToken = process.env.CMS_PUBLISHER_TOKEN ?? ''
 
   const seoSettings = await prisma.seoSettings
-    .findUnique({ where: { siteId }, select: { publisherToken: true, siteName: true, siteUrl: true, defaultOgImage: true } })
+    .findUnique({ where: { siteId }, select: { publisherToken: true, publisherDraftToken: true, siteName: true, siteUrl: true, defaultOgImage: true } })
     .catch(() => null)
 
   if (seoSettings?.publisherToken) expectedToken = seoSettings.publisherToken
 
-  if (!expectedToken || !tokenMatches(receivedToken, expectedToken)) {
+  // Doua tokenuri: cel complet (publica, programeaza, actualizeaza) si cel draft-only al sistemului editorial.
+  const fullAccess = !!expectedToken && tokenMatches(receivedToken, expectedToken)
+  const draftOnly =
+    !fullAccess && !!seoSettings?.publisherDraftToken && tokenMatches(receivedToken, seoSettings.publisherDraftToken)
+  if (!fullAccess && !draftOnly) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -121,6 +134,8 @@ export async function POST(req: NextRequest) {
     publisherCampaign,
     featuredImageUrl,
     featuredImageCredit,
+    featuredImageLicense,
+    featuredImageSourceUrl,
     geoScore: providedGeoScore = null,
     geoBreakdown: providedGeoBreakdown = null,
     directAnswer: providedDirectAnswer = null,
@@ -137,6 +152,65 @@ export async function POST(req: NextRequest) {
   }
   if (subCategorySlug && !categorySlug) {
     return NextResponse.json({ error: 'subCategorySlug requires categorySlug' }, { status: 400 })
+  }
+
+  // ── Surse (optional) ──────────────────────────────────────────────────────
+  const sourcesParsed = normalizeSources(body.sources)
+  if (!sourcesParsed.ok) return NextResponse.json({ error: sourcesParsed.error }, { status: 400 })
+  const sourcesUpdate =
+    body.sources === undefined
+      ? {}
+      : { sources: sourcesParsed.sources.length ? asJson(sourcesParsed.sources) : Prisma.JsonNull }
+
+  // ── Tokenul draft-only: doar creeaza drafturi noi, fara efecte laterale ──────
+  // Orice incalcare se respinge INAINTE de a crea categorii, a descarca imagini sau a scrie articolul.
+  if (draftOnly) {
+    if (rawStatus !== 'draft') {
+      return NextResponse.json({ error: 'this token can only create drafts (status must be "draft")' }, { status: 403 })
+    }
+    if (rawScheduledAt !== null && rawScheduledAt !== undefined && rawScheduledAt !== '') {
+      return NextResponse.json({ error: 'this token cannot schedule posts (scheduledAt not allowed)' }, { status: 403 })
+    }
+    if (reviewerSlug !== undefined || rawReviewedAt !== undefined) {
+      return NextResponse.json(
+        { error: 'this token cannot set the medical review (reviewerSlug/reviewedAt); it is set by a human in the admin' },
+        { status: 403 }
+      )
+    }
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      return NextResponse.json({ error: 'slug must be lowercase ASCII letters, digits and hyphens' }, { status: 400 })
+    }
+    if (!categorySlug || !subCategorySlug) {
+      return NextResponse.json({ error: 'categorySlug and subCategorySlug are required' }, { status: 400 })
+    }
+    if (featuredImageUrl && (!featuredImageCredit?.trim() || !featuredImageLicense?.trim() || !featuredImageSourceUrl?.trim())) {
+      return NextResponse.json(
+        { error: 'featuredImageUrl requires featuredImageCredit, featuredImageLicense and featuredImageSourceUrl' },
+        { status: 400 }
+      )
+    }
+
+    const clash = await prisma.post.findFirst({
+      where: { siteId, OR: [{ slug }, ...(publisherPageId ? [{ publisherPageId }] : [])] },
+      select: { id: true, slug: true, status: true },
+    })
+    if (clash) {
+      return NextResponse.json(
+        { error: 'slug already exists (or publisherPageId already used); this token cannot overwrite posts', postId: clash.id, slug: clash.slug, status: clash.status },
+        { status: 409 }
+      )
+    }
+
+    const root = await prisma.category.findFirst({ where: { siteId, slug: categorySlug, parentId: null }, select: { id: true } })
+    const child = root
+      ? await prisma.category.findFirst({ where: { siteId, slug: subCategorySlug, parentId: root.id }, select: { id: true } })
+      : null
+    if (!root || !child) {
+      return NextResponse.json(
+        { error: `unknown category "${categorySlug}/${subCategorySlug}"; this token cannot create categories` },
+        { status: 422 }
+      )
+    }
   }
 
   // ── Recenzie medicala (optionala) ─────────────────────────────────────────
@@ -243,7 +317,10 @@ export async function POST(req: NextRequest) {
               data: {
                 siteId,
                 filename: processed.webpFilename,
-                originalName: featuredImageCredit || originalName,
+                originalName,
+                credit: featuredImageCredit?.trim() || null,
+                license: featuredImageLicense?.trim() || null,
+                sourceUrl: featuredImageSourceUrl?.trim() || null,
                 mimeType: 'image/webp',
                 size: processed.size,
                 width: processed.width,
@@ -260,6 +337,14 @@ export async function POST(req: NextRequest) {
     } catch {
       // Non-fatal — post saved without featured image
     }
+  }
+
+  // Cu tokenul draft-only, o imagine care nu s-a putut descarca/procesa nu se ignora in tacere.
+  if (draftOnly && featuredImageUrl && !featuredImageId) {
+    return NextResponse.json(
+      { error: 'featuredImageUrl could not be downloaded or processed (must be jpeg/png/gif/webp/avif, max 20 MB)' },
+      { status: 422 }
+    )
   }
 
   // ── Generate contentJson from contentHtml ───────────────────────────────
@@ -398,6 +483,7 @@ export async function POST(req: NextRequest) {
         directAnswer,
         speakableSections: asJson(speakableSections),
         schemaMarkup: asJson(finalSchema),
+        ...sourcesUpdate,
         publisherCampaign: publisherCampaign ?? existing.publisherCampaign,
         featuredImageId: featuredImageId ?? existing.featuredImageId,
         categoryId: categoryId ?? existing.categoryId,
@@ -431,6 +517,7 @@ export async function POST(req: NextRequest) {
         directAnswer,
         speakableSections: asJson(speakableSections),
         schemaMarkup: asJson(finalSchema),
+        ...sourcesUpdate,
         publisherPageId: publisherPageId ?? null,
         publisherCampaign: publisherCampaign ?? null,
         featuredImageId,
@@ -506,12 +593,17 @@ export async function POST(req: NextRequest) {
   ])
 
   const publicUrl = `${siteData.siteUrl}${publicPath}`
+  // Link de previzualizare (valabil 7 zile) doar pentru drafturi din subcategorie, singurele randate de /previzualizare.
+  const previewPath = finalStatus === 'DRAFT' && categorySlug && subCategorySlug ? buildPreviewPath(post.id) : null
 
   return NextResponse.json(
     {
       success: true,
       postId: post.id,
+      slug: post.slug,
+      status: finalStatus,
       url: publicUrl,
+      previewUrl: previewPath ? `${siteData.siteUrl.replace(/\/$/, '')}${previewPath}` : null,
       scheduledAt: scheduledAt?.toISOString() ?? null,
       revalidated: true,
     },
