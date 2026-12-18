@@ -1,0 +1,53 @@
+# Redirecturi 301 de la URL-urile vechi (WordPress 2024, structura /grup/slug) catre paginile de azi.
+# Format: fromPath,toPath,statusCode — importabil din Admin -> Redirecturi -> Import CSV.
+# Sursa: caile din NotFoundLog (productie) care dau 404; tinta = pagina publicata despre ACELASI subiect.
+# Nu sunt incluse: rase/specii fara pagina proprie, variante diferite (ex. pinguini pe specii, spitz german != pomeranian).
+# caini
+/caini/amstaff,/caini/rase/american-staffordshire-terrier,301
+/caini/ciobanescul-anatolian,/caini/rase/ciobanesc-anatolian,301
+/caini/ciobanescul-carpatin,/caini/rase/ciobanesc-carpatin,301
+/caini/labrador,/caini/rase/labrador-rasa-caini-caracteristici,301
+/caini/rase/labrador,/caini/rase/labrador-rasa-caini-caracteristici,301
+/caini/rase/labrador-retriever,/caini/rase/labrador-rasa-caini-caracteristici,301
+/caini/malamutul-de-alaska,/caini/rase/malamut-de-alaska,301
+/caini/malinois-belgian,/caini/rase/ciobanesc-belgian-malinois,301
+/caini/dalmatianul-tot-ce-trebuie-sa-stii-despre-aceasta-rasa-fascinanta,/caini/rase/dalmatian,301
+/caini/setterul-irlandez-tot-ce-trebuie-sa-stii,/caini/rase/setter-irlandez,301
+/caini/shih-tzu-2,/caini/rase/shih-tzu,301
+/caini/teckel-dachshund,/caini/rase/teckel,301
+/caini/tot-ce-trebuie-sa-stii-despre-rasa-beagle,/caini/rase/beagle,301
+# pisici
+/pisici/angora-turceasca,/pisici/rase/pisica-angora-turceasca,301
+/pisici/pisica-albastru-de-rusia,/pisici/rase/russian-blue,301
+/pisici/pisica-chartreux,/pisici/rase/chartreux,301
+/pisici/pisica-khao-manee,/pisici/rase/khao-manee,301
+/pisici/pisica-maine-coon,/pisici/rase/maine-coon,301
+/pisici/pisica-nebelung,/pisici/rase/nebelung,301
+/pisici/pisica-norvegiana,/pisici/rase/pisica-norvegiana-de-padure,301
+/pisici/pisica-scottish-fold,/pisici/rase/scottish-fold,301
+/pisici/totul-despre-pisica-bengaleza-caracteristici-si-ingrijire,/pisici/rase/pisica-bengaleza,301
+/pisici/rase-2,/pisici/rase,301
+# insecte
+/insecte/albine,/insecte/insecte-comune/albina-melifera,301
+/insecte/buburuza-coccinellidae,/insecte/gandaci/buburuza,301
+/insecte/gandacul-hercule-dynastes-hercules,/insecte/gandaci/gandacul-lui-hercule,301
+# marine
+/marine/aricii-de-mare,/marine/nevertebrate-marine/arici-de-mare,301
+/marine/balena-cu-cocoasa-megaptera-novaeangliae,/marine/mamifere-marine/balena-cu-cocoasa,301
+/marine/balena-de-groenlanda-balaena-mysticetus,/marine/mamifere-marine/balena-de-groenlanda,301
+/marine/balena-ucigasa-orcinus-orca,/marine/mamifere-marine/orca,301
+/marine/calul-de-mare-hippocampus,/marine/rechini-si-pesti/calul-de-mare,301
+/marine/caracatita-uriasa,/marine/nevertebrate-marine/caracatita-uriasa-din-pacific,301
+/marine/castraveti-de-mare,/marine/nevertebrate-marine/castravete-de-mare,301
+/marine/informatii-complete-despre-sturion-habitat-dieta-si-importanta-ecologica,/marine/rechini-si-pesti/sturionul,301
+/marine/morsa-cdobenus-rosmarus,/marine/mamifere-marine/morsa,301
+/marine/pestele-fierastrau,/marine/rechini-si-pesti/peste-fierastrau,301
+/marine/rechinul-ciocan-sphyrna,/marine/rechini-si-pesti/rechinul-ciocan,301
+/marine/rechinul-marele-alb,/marine/rechini-si-pesti/rechinul-alb,301
+/marine/rechini,/marine/rechini-si-pesti,301
+/marine/pesti,/marine/rechini-si-pesti,301
+/marine/balene,/marine/mamifere-marine,301
+# salbatice
+/salbatice/urs-grizzly,/salbatice/mamifere/ursul-grizzly,301
+/salbatice/ursul-grizzly-ursus-arctos,/salbatice/mamifere/ursul-grizzly,301
+/salbatice/ursului-grizzly,/salbatice/mamifere/ursul-grizzly,301
